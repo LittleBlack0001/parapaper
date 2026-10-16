@@ -1,0 +1,42 @@
+# Secrets — never commit real keys
+.env
+*.env
+!.env.example
+
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# pdf2zh working data (uploads + generated PDFs + cached layout models)
+backend/storage/
+backend/.cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/tsconfig.tsbuildinfo
+
+# Stray output from running the app or its tests out of the frontend directory.
+frontend/storage/
+
+# pdf.js runtime assets, copied out of node_modules by the postinstall script
+# (frontend/scripts/copy-pdfjs-assets.mjs) rather than vendored into the repo.
+frontend/public/pdfjs/
+
+# Launcher binary and PyInstaller's scratch space.
+#
+# Not committed: it is a build artifact that can be regenerated with
+# `python build-exe.py`, it would bloat every clone, and a binary in a
+# repository is exactly what nobody can review. Attach it to a Release instead.
+/paper
+/paper.exe
+/build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/* `dark:` follows the .dark class (set from the theme menu), not the OS alone. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Dark theme — by remapping the palette, not by restyling components.
+ *
+ * Tailwind v4 utilities read colours through CSS variables (`bg-slate-100` is
+ * `var(--color-slate-100)`), so redefining the variables under `.dark` turns
+ * the whole interface over at once, instead of adding a `dark:` twin to the
+ * ~300 colour classes across sixteen components and keeping them in step.
+ *
+ * Only what is used as a surface or as text-on-a-tint is remapped:
+ *   - slate, inverted: page and borders go dark, text goes light;
+ *   - white, the card surface, sits a step above the page;
+ *   - the 50–200 tints of the accents, used only as backgrounds and borders.
+ * The strong accent shades (500–700) are left alone because the same shade is
+ * a button background with white text on it; darker accent *text* is
+ * brightened per class further down, which leaves those buttons untouched.
+ */
+.dark {
+  color-scheme: dark; /* native selects, inputs and scrollbars follow */
+
+  --color-white: oklch(23.5% 0.034 262);
+  --color-slate-50: oklch(21% 0.034 263);
+  --color-slate-100: oklch(17.5% 0.034 265);
+  --color-slate-200: oklch(29% 0.034 260);
+  --color-slate-300: oklch(37% 0.038 258);
+  --color-slate-400: oklch(55% 0.04 257);
+  --color-slate-500: oklch(68% 0.035 256);
+  --color-slate-600: oklch(78% 0.026 255);
+  --color-slate-700: oklch(85% 0.02 254);
+  --color-slate-800: oklch(91% 0.013 255);
+  --color-slate-900: oklch(95% 0.008 250);
+  --color-slate-950: oklch(98% 0.004 248);
+
+  --color-sky-50: oklch(25% 0.045 240);
+  --color-sky-100: oklch(29% 0.06 238);
+  --color-sky-200: oklch(38% 0.08 235);
+  --color-red-50: oklch(25% 0.05 20);
+  --color-red-100: oklch(29% 0.07 20);
+  --color-red-200: oklch(38% 0.1 20);
+  --color-amber-50: oklch(26% 0.045 85);
+  --color-amber-100: oklch(30% 0.06 85);
+  --color-amber-200: oklch(40% 0.09 85);
+  --color-emerald-50: oklch(25% 0.045 165);
+  --color-emerald-100: oklch(29% 0.06 165);
+  --color-emerald-200: oklch(38% 0.08 165);
+  --color-violet-50: oklch(25% 0.05 295);
+  --color-violet-100: oklch(29% 0.07 295);
+  --color-violet-200: oklch(38% 0.1 295);
+}
+
+.dark body {
+  background-color: var(--color-slate-100);
+}
+
+/* White text sits on solid accent buttons; it must stay white. */
+.dark .text-white {
+  color: #fff;
+}
+
+/* Dark accent text was chosen for light tints; on dark tints it needs light. */
+.dark .text-sky-700 { color: oklch(82.8% 0.111 230.318); }
+.dark .text-sky-800 { color: oklch(90.1% 0.058 230.902); }
+.dark .text-sky-900 { color: oklch(95.1% 0.026 236.824); }
+.dark .text-red-700 { color: oklch(80.8% 0.114 19.571); }
+.dark .text-red-800 { color: oklch(88.5% 0.062 18.334); }
+.dark .text-red-900 { color: oklch(93.6% 0.032 17.717); }
+.dark .text-amber-700 { color: oklch(87.9% 0.169 91.605); }
+.dark .text-amber-800 { color: oklch(92.4% 0.12 95.746); }
+.dark .text-amber-900 { color: oklch(96.2% 0.059 95.617); }
+.dark .text-emerald-700 { color: oklch(84.5% 0.143 164.978); }
+
+/*
+ * The PDF page is paper: white in either theme. Restore the light palette
+ * inside it, so the paragraph and word highlights drawn over the page keep
+ * their light colours instead of becoming dark blotches on white text.
+ */
+.dark .paper {
+  color-scheme: light;
+  --color-white: #fff;
+  --color-slate-50: oklch(98.4% 0.003 247.858);
+  --color-slate-100: oklch(96.8% 0.007 247.896);
+  --color-slate-200: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-400: oklch(70.4% 0.04 256.788);
+  --color-slate-500: oklch(55.4% 0.046 257.417);
+  --color-slate-600: oklch(44.6% 0.043 257.281);
+  --color-slate-700: oklch(37.2% 0.044 257.287);
+  --color-slate-800: oklch(27.9% 0.041 260.031);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+  --color-slate-950: oklch(12.9% 0.042 264.695);
+  --color-sky-50: oklch(97.7% 0.013 236.62);
+  --color-sky-100: oklch(95.1% 0.026 236.824);
+  --color-sky-200: oklch(90.1% 0.058 230.902);
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+}
+
+/*
+ * A scroll container with no visible scrollbar.
+ *
+ * The toolbar scrolls sideways when a drawing tool adds its controls. On a
+ * classic (non-overlay) scrollbar platform that bar is ~15px tall, which grew
+ * the header and pushed the document down — the exact jump this was meant to
+ * prevent. Dragging and wheel-scrolling still work.
+ */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

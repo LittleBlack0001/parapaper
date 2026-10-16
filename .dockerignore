@@ -1,0 +1,10 @@
+# Keep the build context small and the image free of local state.
+backend/.venv/
+backend/storage/
+backend/.env
+frontend/node_modules/
+frontend/dist/
+frontend/public/pdfjs/
+**/__pycache__/
+recallmd/
+.git/

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover so the reader reaches into rounded screen
+         corners; user-scalable stays on, because pinch-zooming a paper is a
+         reasonable thing to want. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0284c7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Parapaper" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <!-- iOS ignores SVG touch icons; 180px is the size it actually uses. -->
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <title>Parapaper</title>
+    <!-- Applied before anything paints: a dark-mode user should never see the
+         page flash white while the app loads. Kept in step with src/theme.ts. -->
+    <script>
+      try {
+        var p = localStorage.getItem('paper-translator.theme') || 'system'
+        if (p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f172a')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

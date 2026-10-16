@@ -1,0 +1,35 @@
+# Parapaper
+#
+#   1. cp backend/.env.example backend/.env   and put your key(s) in it
+#      — the same file the app uses when run without Docker
+#   2. docker compose up -d
+#   3. open http://localhost:8000
+
+services:
+  paper-translator:
+    build: .
+    image: paper-translator:latest
+    ports:
+      # Loopback only: the app has no authentication, so it should not be
+      # reachable from the network. Change to "8000:8000" if you deliberately
+      # want that, and understand what it means.
+      - "127.0.0.1:8000:8000"
+    # The same backend/.env the app reads without Docker, so there is one file
+    # to fill in whichever way you run it — DeepL and Claude settings alike.
+    # Keys are passed in at start-up, never baked into the image. Optional so
+    # the container still starts (and shows its setup screen) without one;
+    # `required: false` needs Docker Compose 2.24 or newer.
+    env_file:
+      - path: backend/.env
+        required: false
+    volumes:
+      # Translated papers, reader data and annotations. Keeping this outside
+      # the image is what lets you rebuild without paying DeepL again.
+      - papers:/data
+      # The layout model and fonts pdf2zh downloads on first use.
+      - models:/root/.cache
+    restart: unless-stopped
+
+volumes:
+  papers:
+  models:

@@ -1,0 +1,28 @@
+# Parapaper — backend dependencies
+#
+# Python 3.8–3.12. pdf2zh 1.9.x does not support 3.13+.
+
+fastapi==0.121.2
+uvicorn[standard]==0.51.0
+python-multipart==0.0.20
+python-dotenv==1.2.1
+
+# Translation engine (AGPL-3.0). Pulls in PyMuPDF (AGPL-3.0) and the
+# DocLayout-YOLO model at first run. See README for the licence implications.
+# Pinned: the Claude monkey-patch in app/claude_translator.py depends on
+# TranslateConverter.__init__'s exact signature, which it checks at start-up.
+pdf2zh==1.9.11
+
+# Claude engine. 0.40+ for native cache_control in content blocks.
+anthropic>=0.40.0
+
+# Tests (backend/tests). Not needed to run the app.
+pytest>=7.0
+
+# --- Pins that exist for a reason -------------------------------------------
+# pdf2zh imports `TextTranslateRequest` from the Tencent tmt SDK at module
+# import time — unconditionally, even though we only use DeepL. tmt 3.1.129
+# removed that class, so any fresh `pip install pdf2zh` resolves to a version
+# that makes `import pdf2zh` raise ImportError. 3.1.121 is the last release
+# that still has it. Remove this pin only if pdf2zh drops the import.
+tencentcloud-sdk-python-tmt==3.1.121
