@@ -33,9 +33,11 @@ SERVER_HOST = "127.0.0.1"
 #: What uv is asked to fetch when no usable Python is already installed.
 PYTHON_VERSION = "3.12"
 
-#: pdf2zh 1.9.x runs on these and not on 3.13+. Newest first, because a
-#: version still receiving security fixes is the better default.
-SUPPORTED_PYTHONS = ("3.12", "3.11", "3.10", "3.9", "3.8")
+#: pdf2zh 1.9.11 declares Requires-Python >=3.10,<3.13, so these are the only
+#: ones it installs on — an existing 3.8 or 3.9 used to be picked and then fail
+#: at `pip install`. Newest first, because a version still receiving security
+#: fixes is the better default.
+SUPPORTED_PYTHONS = ("3.12", "3.11", "3.10")
 
 APP_NAME = "Parapaper"
 
