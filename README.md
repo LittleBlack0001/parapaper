@@ -18,26 +18,48 @@ this project is a local FastAPI + React front end around it.
 ## Quick start
 
 You need a **DeepL API key** ([get one free](https://www.deepl.com/pro-api) — keys
-end in `:fx`) and nothing else installed up front.
+end in `:fx`). Anything else depends on where you get Parapaper from.
 
-**Windows** — double-click **`paper.exe`** (or `start.bat`).
-**macOS / Linux** — `./start.sh`
+### From a release zip
 
-The first run sets up Python and the dependencies and builds the interface,
-which takes a few minutes; after that it starts in seconds. It uses a Python
-you already have when there is a suitable one (3.8–3.12), and otherwise
-installs one with [uv](https://docs.astral.sh/uv/) — no admin rights either
-way. Your browser opens by itself once the server is ready; paste your DeepL
-key into the setup screen it shows you.
+A release zip ships the interface already built, so **nothing needs to be
+installed up front** — no Python, no Node.js.
 
-Everything is served on **one port**. It prefers `http://localhost:8000`, but
-**if something else on your machine already holds that port it picks another**
-and tells you which — so there is nothing to configure and no "address already
-in use" to decipher.
+1. Download `parapaper-<date>.zip` from the [Releases page](https://github.com/LittleBlack0001/parapaper/releases) and unzip it.
+2. **Windows** — double-click `start.bat`. **macOS / Linux** — run `./start.sh`.
 
-`paper.exe` is not in this repository: it is a build artifact, and a binary is
-the one thing nobody can review. Build your own with `python build-exe.py`, or
-take one from the Releases page.
+### From the GitHub source
+
+A clone does not include the built interface. Install **[Node.js](https://nodejs.org)
+20 or newer** first: it is used once, to build the interface, and the build tools
+behind it (pdf.js, Tailwind CSS) require Node.js 20.
+
+```bash
+git clone https://github.com/LittleBlack0001/parapaper.git
+cd parapaper
+./start.sh          # Windows: start.bat
+```
+
+### What the first run does
+
+`start.bat` / `start.sh` install [uv](https://docs.astral.sh/uv/) if it is missing
+(no admin rights) and use it to download **Python 3.12** and the dependencies, so
+you do not need Python installed. From a clone they also build the interface. The
+first run takes a few minutes and needs an internet connection; after that it
+starts in seconds. Then open **http://localhost:8000** (`start.bat` opens it for
+you) and paste your DeepL key into the setup screen.
+
+If you would rather use a Python you installed yourself, it must be **3.10, 3.11
+or 3.12**: pdf2zh 1.9 needs at least 3.10 and does not run on 3.13 or newer.
+
+### paper.exe (Windows)
+
+`paper.exe` does the same setup in a launcher, with three differences: it uses a
+Python 3.10–3.12 you already have before downloading one, it opens your browser
+once the server is ready, and **if port 8000 is taken it picks another** and tells
+you which. It is not in this repository — a binary is the one thing nobody can
+review. Build your own with `python build-exe.py`, or take one from the Releases
+page. Run from a clone, it needs Node.js 20 or newer too.
 
 > If you would rather set it all up by hand, see [Setup](#setup) below.
 > There is also a [Docker option](#running-with-docker) (not yet tested).
@@ -64,12 +86,13 @@ something the code can fix.
 
 ## Requirements
 
-Only if you are setting up by hand — `start.bat` / `start.sh` handle all of this.
+For setting up by hand. `start.bat` / `start.sh` download Python for you; Node.js
+you install yourself, unless you use a release zip.
 
 | Thing | Version | Notes |
 |---|---|---|
-| Python | 3.8 – 3.12 | pdf2zh 1.9 does not support 3.13+ |
-| Node.js | 18+ | to build the interface |
+| Python | 3.10 – 3.12 | pdf2zh 1.9.11 needs 3.10 or newer and does not support 3.13+ |
+| Node.js | 20+ | to build the interface; not needed with a release zip |
 | DeepL API key | — | the free tier reports a 1,000,000 character/month limit |
 
 The **first translation downloads a layout-detection model** (DocLayout-YOLO, ~50MB).
@@ -498,7 +521,7 @@ broken output (German came back with the number twice).
 | "Claude is currently overloaded" | The request was retried 6 times and still 529'd; try again in a few minutes |
 | First run hangs at "Analysing layout" | It's fetching the DocLayout-YOLO model; let it finish |
 | Frontend shows "Could not reach the backend" | uvicorn isn't running on port 8000 |
-| `pip install` fails on Python 3.13 | Use Python 3.12 or older |
+| `pip install` fails on Python 3.13+, or on 3.9 and older | Use Python 3.10, 3.11 or 3.12 |
 | `ImportError: cannot import name 'TextTranslateRequest'` | You installed `pdf2zh` without the pins. pdf2zh imports this from the Tencent SDK at import time; version 3.1.129 removed it. Install via `pip install -r requirements.txt`, which pins `tencentcloud-sdk-python-tmt==3.1.121`. |
 | Reader's left pane is a blank white page | pdf.js could not load its font data. Re-run `npm install` (or `node scripts/copy-pdfjs-assets.mjs`) to populate `frontend/public/pdfjs/`. Without `standard_fonts/`, PDFs that don't embed the base-14 fonts render with no text at all. |
 | Output PDF is Simplified, not Traditional | `TARGET` must map to `zh-Hant` — see Notes above |

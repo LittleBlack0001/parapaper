@@ -12,15 +12,34 @@
 
 ## 快速入門
 
-您需要一個 **DeepL API 金鑰** ([免費取得](https://www.deepl.com/pro-api) — 金鑰以 `:fx` 結尾)，且無需預先安裝任何其他軟體。
+您需要一個 **DeepL API 金鑰**（[免費取得](https://www.deepl.com/pro-api)——金鑰以 `:fx` 結尾）。其他需要準備的東西，取決於您從哪裡取得 Parapaper。
 
-**Windows** — 雙擊 **`paper.exe`**（或 `start.bat`）。**macOS / Linux** — `./start.sh`
+### 從發行壓縮檔安裝
 
-首次執行時會安裝 Python 及其依賴項，並建置使用者介面，此過程需時數分鐘；之後即可在數秒內啟動。若系統已安裝合適的 Python 版本（3.8–3.12），程式將直接使用該版本；否則會透過 [uv](https://docs.astral.sh/uv/) 進行安裝——無論哪種情況，皆無需管理員權限。 伺服器準備就緒後，瀏覽器會自動開啟；請將您的 DeepL 金鑰貼上至顯示的設定畫面中。
+發行壓縮檔已附上建置好的介面，因此**不需要預先安裝任何東西**——不需要 Python，也不需要 Node.js。
 
-所有服務皆透過 **單一埠號** 提供。系統優先使用 `http://localhost:8000`，但 **若您的電腦上已有其他服務佔用該埠號，系統會自動選擇其他埠號** 並告知您具體是哪個埠號——因此無需進行任何設定，也不必費心解讀「位址已使用」的錯誤訊息。
+1. 從 [Releases 頁面](https://github.com/LittleBlack0001/parapaper/releases)下載 `parapaper-<日期>.zip` 並解壓縮。
+2. **Windows**——雙擊 `start.bat`。**macOS / Linux**——執行 `./start.sh`。
 
-`paper.exe` 本儲存庫中並未包含該二進位檔：它屬於建置產物，而二進位檔是唯一無法供任何人審閱的項目。請透過 `python build-exe.py` 自行建置，或從「發行版」頁面取得。
+### 從 GitHub 原始碼安裝
+
+從 GitHub 複製（clone）下來的原始碼不含建置好的介面。請先安裝 **[Node.js](https://nodejs.org) 20 以上**：它只用來建置一次介面，而介面使用的建置工具（pdf.js、Tailwind CSS）需要 Node.js 20。
+
+```bash
+git clone https://github.com/LittleBlack0001/parapaper.git
+cd parapaper
+./start.sh          # Windows: start.bat
+```
+
+### 第一次執行會做什麼
+
+`start.bat` / `start.sh` 會在缺少 [uv](https://docs.astral.sh/uv/) 時自動安裝（不需管理員權限），並用它下載 **Python 3.12** 與相依套件，所以您不必事先安裝 Python。從原始碼安裝時，它們也會建置介面。第一次執行需要幾分鐘，且需要網路連線；之後幾秒內就能啟動。接著開啟 **http://localhost:8000**（`start.bat` 會自動開啟），把 DeepL 金鑰貼到設定畫面中。
+
+若想使用您自行安裝的 Python，版本必須是 **3.10、3.11 或 3.12**：pdf2zh 1.9 至少需要 3.10，且無法在 3.13 以上執行。
+
+### paper.exe（Windows）
+
+`paper.exe` 以啟動程式完成相同的設定，但有三點不同：它會先使用電腦上已有的 Python 3.10–3.12，找不到才下載；伺服器準備好後會自動開啟瀏覽器；**若 8000 埠已被佔用，會自動改用其他埠**並告訴您是哪一個。本儲存庫不包含它——二進位檔是唯一無法讓人審閱的東西。請用 `python build-exe.py` 自行建置，或從 Releases 頁面取得。從原始碼執行時，同樣需要 Node.js 20 以上。
 
 > 若您希望手動完成所有設定，請參閱下方的 [設定](../README.md#setup)。
 > 此外，亦提供 [Docker 選項](../README.md#running-with-docker)（尚未實測）。
@@ -41,12 +60,12 @@ python build-exe.py                     # -> paper.exe (~7.6 MB)
 
 ## 需求
 
-僅適用於手動設定的情況——`start.bat` / `start.sh` 會自動處理所有相關事宜。
+手動設定時才需要參考。`start.bat` / `start.sh` 會自動下載 Python；Node.js 則需自行安裝，使用發行壓縮檔時除外。
 
 | 項目 | 版本 | 備註 |
 |---|---|---|
-| Python | 3.8 – 3.12 | pdf2zh 1.9 不支援 3.13 及以上版本 |
-| Node.js | 18 歲以上 | 用於建置使用者介面 |
+| Python | 3.10 – 3.12 | pdf2zh 1.9.11 需要 3.10 以上，且不支援 3.13 及以上版本 |
+| Node.js | 20 以上 | 用於建置使用者介面；使用發行壓縮檔時不需要 |
 | DeepL API 金鑰 | — | 免費方案顯示每月 1,000,000 字元的限制 |
 
 **首次翻譯會下載一個版面配置偵測模型**（DocLayout-YOLO，約 50MB）。該次執行速度較慢；後續執行則不會。
@@ -336,7 +355,7 @@ React 外部的程式碼（API 客戶端）透過 `translate()` 進行翻譯，�
 | "Claude is currently overloaded" | 已重試 6 次仍收到 529；請過幾分鐘再試 |
 | 首次執行時卡在「分析版面配置」階段 | 系統正在載入 DocLayout-YOLO 模型；請等待其完成 |
 | 前端顯示「無法連線至後端」 | uvicorn 未在 8000 埠上運行 |
-| `pip install` 在 Python 3.13 上無法運作 | 請使用 Python 3.12 或更早版本 |
+| `pip install` 在 Python 3.13 以上或 3.9 以下無法運作 | 請使用 Python 3.10、3.11 或 3.12 |
 | `ImportError: cannot import name 'TextTranslateRequest'` | 您安裝的 `pdf2zh` 未指定版本號。pdf2zh 會在導入時從騰訊 SDK 導入此組件；版本 3.1.129 已移除此組件。請透過 `pip install -r requirements.txt` 進行安裝，該版本會指定 `tencentcloud-sdk-python-tmt==3.1.121`。 |
 | 閱讀器的左側窗格顯示為空白白頁 | pdf.js 無法載入其字型資料。請重新執行 `npm install`（或 `node scripts/copy-pdfjs-assets.mjs`）以填入 `frontend/public/pdfjs/`。若未設定 `standard_fonts/`，未內嵌 base-14 字型的 PDF 檔案將完全無法顯示文字。 |
 | 輸出 PDF 為簡體中文，而非繁體中文 | `TARGET` 必須對應至 `zh-Hant` — 請參閱上方的備註 |

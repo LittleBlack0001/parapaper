@@ -12,15 +12,34 @@
 
 ## 빠른 시작
 
-**DeepL API 키**([무료로 발급받기](https://www.deepl.com/pro-api) — 키는 `:fx`로 끝남)만 있으면 되며, 그 외에는 별도로 설치할 필요가 없습니다.
+**DeepL API 키**([무료로 발급받기](https://www.deepl.com/pro-api) — 키는 `:fx`로 끝남)가 필요합니다. 그 밖에 필요한 것은 Parapaper를 어디에서 받느냐에 따라 다릅니다.
 
-**Windows** — **`paper.exe`**(또는 `start.bat`) 파일을 더블 클릭합니다. **macOS / Linux** — `./start.sh`
+### 릴리스 zip으로 설치
 
-첫 실행 시 Python과 의존성을 설정하고 인터페이스를 구축하는 데 몇 분이 소요되며, 이후에는 몇 초 만에 시작됩니다. 적합한 Python 버전(3.8–3.12)이 이미 설치되어 있으면 이를 사용하며, 그렇지 않은 경우 [uv](https://docs.astral.sh/uv/)를 통해 설치합니다. 두 경우 모두 관리자 권한이 필요하지 않습니다. 서버 준비가 완료되면 브라우저가 자동으로 열리며, 표시되는 설정 화면에 DeepL 키를 붙여넣으시면 됩니다.
+릴리스 zip에는 빌드된 인터페이스가 들어 있으므로 **미리 설치할 것이 없습니다**. Python도 Node.js도 필요 없습니다.
 
-모든 기능은 **단일 포트**를 통해 제공됩니다. 기본적으로 `http://localhost:8000`를 사용하지만, **사용자 컴퓨터에서 해당 포트를 이미 다른 서비스가 점유하고 있는 경우 다른 포트를 선택**하고 어떤 포트인지 알려줍니다. 따라서 별도로 설정할 필요가 없으며, "주소가 이미 사용 중"이라는 오류 메시지를 해석할 필요도 없습니다.
+1. [Releases 페이지](https://github.com/LittleBlack0001/parapaper/releases)에서 `parapaper-<날짜>.zip`을 내려받아 압축을 풉니다.
+2. **Windows** — `start.bat`을 더블클릭합니다. **macOS / Linux** — `./start.sh`를 실행합니다.
 
-`paper.exe` 이 리포지토리에 포함되어 있지 않습니다. 이는 빌드 산물이며, 바이너리는 누구도 검토할 수 없는 유일한 요소입니다. `python build-exe.py`에서 직접 빌드하거나, 릴리스 페이지에서 다운로드하십시오.
+### GitHub 소스로 설치
+
+GitHub에서 clone한 소스에는 빌드된 인터페이스가 들어 있지 않습니다. 먼저 **[Node.js](https://nodejs.org) 20 이상**을 설치하세요. 인터페이스를 한 번 빌드하는 데만 쓰이며, 그 빌드 도구(pdf.js, Tailwind CSS)가 Node.js 20을 요구합니다.
+
+```bash
+git clone https://github.com/LittleBlack0001/parapaper.git
+cd parapaper
+./start.sh          # Windows: start.bat
+```
+
+### 첫 실행에서 하는 일
+
+`start.bat` / `start.sh`는 [uv](https://docs.astral.sh/uv/)가 없으면 자동으로 설치하고(관리자 권한 불필요), 이를 이용해 **Python 3.12**와 의존성을 내려받습니다. 따라서 Python을 미리 설치할 필요가 없습니다. 소스로 설치한 경우에는 인터페이스도 빌드합니다. 첫 실행은 몇 분 걸리고 인터넷 연결이 필요하며, 이후에는 몇 초 만에 시작됩니다. 그런 다음 **http://localhost:8000**을 열고(`start.bat`은 자동으로 엽니다) 설정 화면에 DeepL 키를 붙여 넣으세요.
+
+직접 설치한 Python을 쓰려면 버전이 **3.10, 3.11, 3.12** 중 하나여야 합니다. pdf2zh 1.9는 3.10 이상이 필요하며 3.13 이상에서는 실행되지 않습니다.
+
+### paper.exe (Windows)
+
+`paper.exe`는 같은 설정을 런처로 수행하지만 세 가지가 다릅니다. 이미 설치된 Python 3.10–3.12를 먼저 사용하고 없을 때만 내려받으며, 서버가 준비되면 브라우저를 자동으로 열고, **8000번 포트가 사용 중이면 다른 포트를 골라** 어떤 포트인지 알려 줍니다. 이 저장소에는 포함되어 있지 않습니다. 바이너리는 누구도 검토할 수 없는 유일한 것이기 때문입니다. `python build-exe.py`로 직접 빌드하거나 Releases 페이지에서 받으세요. 소스에서 실행할 때는 이것 역시 Node.js 20 이상이 필요합니다.
 
 > 모든 설정을 직접 수행하고 싶다면, 아래의 [설정](../README.md#setup)을 참조하십시오.
 > 또한 [Docker 옵션](../README.md#running-with-docker)(아직 테스트되지 않음)도 있습니다.
@@ -41,12 +60,12 @@ python build-exe.py                     # -> paper.exe (~7.6 MB)
 
 ## 요구 사항
 
-수동으로 설정하는 경우에만 해당됩니다. `start.bat` / `start.sh`에서는 이 모든 과정을 자동으로 처리해 줍니다.
+수동으로 설정할 때 참고하세요. `start.bat` / `start.sh`는 Python을 자동으로 내려받습니다. Node.js는 릴리스 zip을 사용하는 경우가 아니면 직접 설치해야 합니다.
 
 | 항목 | 버전 | 비고 |
 |---|---|---|
-| Python | 3.8 – 3.12 | pdf2zh 1.9는 3.13 이상을 지원하지 않습니다 |
-| Node.js | 18세 이상 | 인터페이스 구축용 |
+| Python | 3.10 – 3.12 | pdf2zh 1.9.11은 3.10 이상이 필요하며 3.13 이상은 지원하지 않습니다 |
+| Node.js | 20 이상 | 인터페이스 빌드용. 릴리스 zip에서는 필요 없음 |
 | DeepL API 키 | — | 무료 요금제는 월 1,000,000자 제한을 적용합니다 |
 
 **첫 번째 번역 시에는 레이아웃 감지 모델**(DocLayout-YOLO, 약 50MB)이 다운로드됩니다. 이 과정은 시간이 오래 걸리지만, 이후 실행은 그렇지 않습니다.
@@ -336,7 +355,7 @@ React 외부 코드(API 클라이언트)는 `src/i18n`의 `translate()`를 통�
 | "Claude is currently overloaded" | 6번 재시도했지만 여전히 529가 반환되었습니다. 몇 분 후 다시 시도하세요 |
 | 첫 실행 시 "레이아웃 분석 중"에서 멈춤 | DocLayout-YOLO 모델을 불러오는 중이니, 완료될 때까지 기다리세요 |
 | 프론트엔드에 "백엔드에 연결할 수 없습니다"라는 메시지가 표시됨 | uvicorn이 8000번 포트에서 실행 중이 아님 |
-| `pip install`이 Python 3.13에서 오류가 발생합니다 | Python 3.12 이하 버전을 사용하십시오 |
+| Python 3.13 이상 또는 3.9 이하에서 `pip install`이 실패합니다 | Python 3.10, 3.11, 3.12 중 하나를 사용하십시오 |
 | `ImportError: cannot import name 'TextTranslateRequest'` | 핀(pins)을 지정하지 않고 `pdf2zh`를 설치하셨습니다. pdf2zh는 임포트 시점에 Tencent SDK에서 이 파일을 불러오는데, 버전 3.1.129에서 해당 기능이 제거되었습니다. `tencentcloud-sdk-python-tmt==3.1.121`를 고정하는 `pip install -r requirements.txt`를 통해 설치하십시오. |
 | 리더의 왼쪽 패널은 빈 흰색 페이지입니다 | pdf.js가 글꼴 데이터를 불러올 수 없습니다. `npm install` (또는 `node scripts/copy-pdfjs-assets.mjs`)를 다시 실행하여 `frontend/public/pdfjs/`에 데이터를 채워주십시오. `standard_fonts/` 파일이 없으면 base-14 글꼴이 포함되지 않은 PDF는 텍스트가 전혀 표시되지 않습니다. |
 | 출력 PDF는 전통식이 아닌 간체식입니다 | `TARGET`는 `zh-Hant`로 매핑되어야 합니다 — 위의 참고 사항 참조 |
