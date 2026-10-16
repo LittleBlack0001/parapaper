@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parapaper — Bilingual translation for academic papers</title>
+  <meta name="description" content="Parapaper translates academic PDFs into a side-by-side bilingual reader and bilingual PDFs, keeping layout, formulas and figures intact. Open source (AGPL-3.0), self-hosted, with DeepL or Claude.">
+  <link rel="canonical" href="https://parapaper.app/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parapaper">
+  <meta property="og:url" content="https://parapaper.app/">
+  <meta property="og:title" content="Parapaper — Bilingual translation for academic papers">
+  <meta property="og:description" content="Bilingual translation for academic papers that keeps layout and math intact. Open source, self-hosted, DeepL or Claude.">
+  <meta property="og:image" content="https://parapaper.app/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parapaper's reader: an English paper on the left, its Traditional Chinese translation on the right, with a word gloss.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Picks the language before anything paints: ?lang=zh-Hant, then the
+       choice saved by the toggle. No cookies, nothing leaves the browser. -->
+  <script>
+    (function () {
+      var lang = 'en';
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var saved = localStorage.getItem('parapaper.lang');
+        if (q === 'zh-Hant' || q === 'en') lang = q;
+        else if (saved === 'zh-Hant' || saved === 'en') lang = saved;
+      } catch (e) {}
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang === 'zh-Hant' ? 'zh' : 'en';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hant">跳到主要內容</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" aria-label="Parapaper">
+        <img src="img/icon.svg" width="32" height="32" alt="">
+        <span>Parapaper</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#features"><span data-l="en">Features</span><span data-l="zh" lang="zh-Hant">功能</span></a>
+        <a href="#how"><span data-l="en">How it works</span><span data-l="zh" lang="zh-Hant">運作方式</span></a>
+        <a href="#self-host"><span data-l="en">Self-host</span><span data-l="zh" lang="zh-Hant">自行架設</span></a>
+        <a href="https://github.com/LittleBlack0001/parapaper">GitHub</a>
+      </nav>
+      <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language / 切換語言">
+        <span data-l="en" lang="zh-Hant">繁體中文</span><span data-l="zh">English</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <p class="pill"><span data-l="en">Open source · In development</span><span data-l="zh" lang="zh-Hant">開源 · 開發中</span></p>
+        <h1>Parapaper</h1>
+        <p class="tagline">
+          <span data-l="en">Bilingual translation for academic papers that keeps layout and math intact.</span>
+          <span data-l="zh" lang="zh-Hant">學術論文雙語對照翻譯，保留排版與公式。</span>
+        </p>
+        <p class="lede">
+          <span data-l="en">Drop in a PDF and get a side-by-side reader, plus a bilingual and a translation-only PDF with the original layout, formulas and figures in place. It runs on your own computer, with your own API key.</span>
+          <span data-l="zh" lang="zh-Hant">拖進一份 PDF，就能得到左右對照的閱讀器，以及保留原始排版、公式與圖表的雙語 PDF 和純譯文 PDF。它在你自己的電腦上執行，使用你自己的 API key。</span>
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/LittleBlack0001/parapaper">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-l="en">View on GitHub</span><span data-l="zh" lang="zh-Hant">在 GitHub 上查看</span>
+          </a>
+          <a class="btn" href="#self-host"><span data-l="en">Run it yourself</span><span data-l="zh" lang="zh-Hant">自行架設</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <h2 id="shots-title" class="section-title">
+          <span data-l="en">The app as it is today</span><span data-l="zh" lang="zh-Hant">目前的實際畫面</span>
+        </h2>
+
+        <figure class="shot shot-wide">
+          <a href="img/reader-1920.webp">
+            <img src="img/reader-960.webp" srcset="img/reader-960.webp 960w, img/reader-1920.webp 1920w"
+                 sizes="(min-width: 1120px) 1072px, calc(100vw - 32px)" width="1920" height="1200"
+                 alt="Parapaper's reader. Left: the English paper with its abstract highlighted and a tooltip reading biomarkers → 生物標記. Right: the Traditional Chinese translation with the same paragraph highlighted.">
+          </a>
+          <figcaption>
+            <strong><span data-l="en">Interactive reader.</span><span data-l="zh" lang="zh-Hant">互動閱讀器。</span></strong>
+            <span data-l="en">Clicking a word pairs its paragraph with the translation and glosses the word in context — here, <em>biomarkers</em> → 生物標記.</span>
+            <span data-l="zh" lang="zh-Hant">點一下單字，就會把該段落與譯文配對，並依上下文顯示釋義——這裡是 <em>biomarkers</em> → 生物標記。</span>
+            <span class="source"><span data-l="en">Source:</span><span data-l="zh" lang="zh-Hant">來源：</span>
+              <a href="https://doi.org/10.1038/s41597-024-03015-7">Qi et al., <i>Scientific Data</i> 11:210 (2024)</a> ·
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+              <span data-l="en">machine-translated into Traditional Chinese</span><span data-l="zh" lang="zh-Hant">已機器翻譯為繁體中文</span></span>
+          </figcaption>
+        </figure>
+
+        <div class="shot-pair">
+          <figure class="shot">
+            <a href="img/upload-1560.webp">
+              <img src="img/upload-780.webp" srcset="img/upload-780.webp 780w, img/upload-1560.webp 1560w"
+                   sizes="(min-width: 1120px) 524px, (min-width: 760px) calc(50vw - 40px), calc(100vw - 32px)"
+                   width="1560" height="1130" loading="lazy"
+                   alt="Parapaper's start screen: original language English, translation 繁體中文, engine DeepL or Claude, and a drop zone for a PDF.">
+            </a>
+            <figcaption>
+              <strong><span data-l="en">Upload and translate.</span><span data-l="zh" lang="zh-Hant">上傳翻譯。</span></strong>
+              <span data-l="en">Pick the languages and the engine, then drop a PDF.</span>
+              <span data-l="zh" lang="zh-Hant">選好語言和翻譯引擎，拖進 PDF 即可。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="img/bilingual-1920.webp">
+              <img src="img/bilingual-960.webp" srcset="img/bilingual-960.webp 960w, img/bilingual-1920.webp 1920w"
+                   sizes="(min-width: 1120px) 524px, (min-width: 760px) calc(50vw - 40px), calc(100vw - 32px)"
+                   width="1920" height="1267" loading="lazy"
+                   alt="A page of the bilingual PDF: the original English page with a multi-panel figure on the left, the same page translated into Traditional Chinese on the right, with the figure and layout unchanged.">
+            </a>
+            <figcaption>
+              <strong><span data-l="en">Bilingual PDF.</span><span data-l="zh" lang="zh-Hant">雙語 PDF。</span></strong>
+              <span data-l="en">An original page and its translated page. Figures, columns and page furniture stay where they were.</span>
+              <span data-l="zh" lang="zh-Hant">原文頁與它的翻譯頁。圖表、分欄和頁首頁尾都留在原位。</span>
+              <span class="source"><span data-l="en">Source:</span><span data-l="zh" lang="zh-Hant">來源：</span>
+                <a href="https://doi.org/10.1038/s41597-024-03015-7">Qi et al., <i>Scientific Data</i> 11:210 (2024)</a> ·
+                <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+                <span data-l="en">machine-translated into Traditional Chinese</span><span data-l="zh" lang="zh-Hant">已機器翻譯為繁體中文</span></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="credit">
+          <span data-l="en">Screenshots show Qi, Y. et al. “A comprehensive database of exosome molecular biomarkers and disease-gene associations.” <i>Scientific Data</i> 11, 210 (2024), <a href="https://doi.org/10.1038/s41597-024-03015-7">doi:10.1038/s41597-024-03015-7</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: translated into Traditional Chinese by Parapaper using the DeepL engine.</span>
+          <span data-l="zh" lang="zh-Hant">截圖中的論文為 Qi, Y. 等，〈A comprehensive database of exosome molecular biomarkers and disease-gene associations〉，<i>Scientific Data</i> 11, 210 (2024)，<a href="https://doi.org/10.1038/s41597-024-03015-7">doi:10.1038/s41597-024-03015-7</a>，採 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權。修改：由 Parapaper 以 DeepL 引擎翻譯為繁體中文。</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title" class="section-title"><span data-l="en">What it does</span><span data-l="zh" lang="zh-Hant">功能</span></h2>
+        <ul class="grid">
+          <li class="card">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h3 M8 13h8 M8 16h5 M14 8.5l2 2 2-2"/></svg>
+            <h3><span data-l="en">Layout and formulas kept</span><span data-l="zh" lang="zh-Hant">保留排版與公式</span></h3>
+            <p><span data-l="en">Translation runs through <a href="https://github.com/Byaidu/PDFMathTranslate">pdf2zh (PDFMathTranslate)</a>, which puts the translated text back onto each page, so formulas, figures and columns stay where they were.</span>
+               <span data-l="zh" lang="zh-Hant">翻譯透過 <a href="https://github.com/Byaidu/PDFMathTranslate">pdf2zh（PDFMathTranslate）</a>進行，譯文會排回每一頁的原位，公式、圖表和分欄都維持原樣。</span></p>
+          </li>
+          <li class="card">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M9 10h6 M9 13h6 M9 16h4"/></svg>
+            <h3><span data-l="en">Claude, with a glossary</span><span data-l="zh" lang="zh-Hant">Claude 後端與術語表</span></h3>
+            <p><span data-l="en">Before translating, Claude reads the opening of the paper (up to 12,000 characters) and builds a terminology table and a short summary. Both go into the prompt for every paragraph, to keep key terms consistent from start to finish.</span>
+               <span data-l="zh" lang="zh-Hant">翻譯前，Claude 會先讀論文開頭（最多 12,000 字元），建立術語表和簡短摘要，並放進每個段落的翻譯提示中，讓關鍵術語從頭到尾保持一致。</span></p>
+          </li>
+          <li class="card">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10 M7 7l3-3 M7 7l3 3 M17 17H7 M17 17l-3-3 M17 17l-3 3"/></svg>
+            <h3><span data-l="en">Or DeepL</span><span data-l="zh" lang="zh-Hant">也可選 DeepL</span></h3>
+            <p><span data-l="en">Choose DeepL or Claude for each upload. A free DeepL API key is enough to get started.</span>
+               <span data-l="zh" lang="zh-Hant">每次上傳都能選擇 DeepL 或 Claude。用 DeepL 免費版 API key 就能開始。</span></p>
+          </li>
+          <li class="card">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8v14H3z M13 5h8v14h-8z M5 9h4 M15 9h4 M5 12h4 M15 12h4"/></svg>
+            <h3><span data-l="en">Interactive reading and lookup</span><span data-l="zh" lang="zh-Hant">互動閱讀與查詞</span></h3>
+            <p><span data-l="en">Click a paragraph to pair it with its translation. Hover or click a word for a meaning picked from its paragraph’s context (word lookup uses your DeepL key). Mark up the original with pen and highlighter.</span>
+               <span data-l="zh" lang="zh-Hant">點一下段落就和譯文配對；滑過或點一下單字，會依段落上下文顯示釋義（查詞使用你的 DeepL key）。也能用畫筆和螢光筆在原文上標註。</span></p>
+          </li>
+          <li class="card">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10 M8 10l4 4 4-4 M5 18h14"/></svg>
+            <h3><span data-l="en">Offline reading</span><span data-l="zh" lang="zh-Hant">離線閱讀</span></h3>
+            <p><span data-l="en">Download a paper to the browser and it still opens with the server stopped. Words you looked up before still gloss, and new marks wait on the device until the server is back.</span>
+               <span data-l="zh" lang="zh-Hant">把論文下載到瀏覽器後，即使伺服器關閉也能開啟。查過的單字仍會顯示釋義，新畫的標註會先存在裝置上，等伺服器恢復後再同步。</span></p>
+          </li>
+          <li class="card">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg>
+            <h3><span data-l="en">16 interface languages</span><span data-l="zh" lang="zh-Hant">16 種介面語言</span></h3>
+            <p><span data-l="en">English, 繁體中文, 简体中文, 日本語, 한국어, Deutsch, Français, Español, Italiano, Português, Nederlands, Polski, Русский, Türkçe, Tiếng Việt and Bahasa Indonesia.</span>
+               <span data-l="zh" lang="zh-Hant">英文、繁體中文、簡體中文、日文、韓文、德文、法文、西班牙文、義大利文、葡萄牙文、荷蘭文、波蘭文、俄文、土耳其文、越南文與印尼文。</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" class="section-title"><span data-l="en">How it works</span><span data-l="zh" lang="zh-Hant">運作方式</span></h2>
+        <ol class="steps">
+          <li>
+            <h3><span data-l="en">Start it on your computer</span><span data-l="zh" lang="zh-Hant">在自己的電腦上啟動</span></h3>
+            <p><span data-l="en">Run <code>start.bat</code> on Windows or <code>./start.sh</code> on macOS and Linux. The first run sets everything up; then the app opens at <code>http://localhost:8000</code>.</span>
+               <span data-l="zh" lang="zh-Hant">Windows 執行 <code>start.bat</code>，macOS 與 Linux 執行 <code>./start.sh</code>。第一次會自動完成安裝，之後在 <code>http://localhost:8000</code> 開啟。</span></p>
+          </li>
+          <li>
+            <h3><span data-l="en">Drop a PDF</span><span data-l="zh" lang="zh-Hant">拖進 PDF</span></h3>
+            <p><span data-l="en">Choose the languages and DeepL or Claude, then drop the paper in. Layout analysis runs on your machine; only the text is sent to the engine you picked.</span>
+               <span data-l="zh" lang="zh-Hant">選好語言和 DeepL 或 Claude，把論文拖進來。版面分析在你的電腦上執行，只有文字會送到你選的翻譯引擎。</span></p>
+          </li>
+          <li>
+            <h3><span data-l="en">Read side by side</span><span data-l="zh" lang="zh-Hant">左右對照閱讀</span></h3>
+            <p><span data-l="en">Read in the interactive reader, or download the bilingual and translation-only PDFs. Opening a paper again costs nothing: finished translations are reused.</span>
+               <span data-l="zh" lang="zh-Hant">在互動閱讀器中閱讀，或下載雙語與純譯文 PDF。重新開啟已翻譯的論文不會再花費額度，完成的翻譯會直接沿用。</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <h2 id="status-title" class="section-title"><span data-l="en">Status</span><span data-l="zh" lang="zh-Hant">狀態</span></h2>
+        <ul class="badges">
+          <li><span data-l="en">Open source · AGPL-3.0</span><span data-l="zh" lang="zh-Hant">開源 · AGPL-3.0</span></li>
+          <li><span data-l="en">In development</span><span data-l="zh" lang="zh-Hant">開發中</span></li>
+          <li><span data-l="en">Claude vs DeepL evaluation in progress</span><span data-l="zh" lang="zh-Hant">Claude 與 DeepL 評測進行中</span></li>
+        </ul>
+        <p class="muted">
+          <span data-l="en">Parapaper is open source under the AGPL-3.0 and still in development. A comparison of Claude and DeepL translations is under way.</span>
+          <span data-l="zh" lang="zh-Hant">Parapaper 以 AGPL-3.0 開源，仍在開發中。Claude 與 DeepL 翻譯品質的比較評測正在進行。</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="selfhost" id="self-host" aria-labelledby="selfhost-title">
+      <div class="wrap selfhost-inner">
+        <div>
+          <h2 id="selfhost-title" class="section-title"><span data-l="en">Run it yourself</span><span data-l="zh" lang="zh-Hant">自行架設</span></h2>
+          <p><span data-l="en">Parapaper runs on your own computer. From a clone you need <strong>Node.js 18+</strong> to build the interface once; Python and the rest are set up for you. The guide on GitHub covers Windows, macOS and Linux.</span>
+             <span data-l="zh" lang="zh-Hant">Parapaper 在你自己的電腦上執行。從 GitHub 下載原始碼時，需要 <strong>Node.js 18 以上</strong>來建置一次介面；Python 和其他套件會自動安裝。GitHub 上的說明涵蓋 Windows、macOS 和 Linux。</span></p>
+          <pre class="code"><code>git clone https://github.com/LittleBlack0001/parapaper.git
+cd parapaper
+./start.sh          # Windows: start.bat</code></pre>
+          <a class="btn primary" href="https://github.com/LittleBlack0001/parapaper#quick-start">
+            <span data-l="en">Installation guide on GitHub</span><span data-l="zh" lang="zh-Hant">GitHub 上的安裝說明</span>
+          </a>
+        </div>
+        <aside class="keys" aria-labelledby="keys-title">
+          <h3 id="keys-title"><span data-l="en">Your own API keys</span><span data-l="zh" lang="zh-Hant">使用你自己的 API key</span></h3>
+          <p><span data-l="en">Translation is billed to your own DeepL or Anthropic account. There is no Parapaper server in between.</span>
+             <span data-l="zh" lang="zh-Hant">翻譯費用由你自己的 DeepL 或 Anthropic 帳戶支付，中間沒有任何 Parapaper 的伺服器。</span></p>
+          <ul>
+            <li><span data-l="en"><strong>Anthropic key</strong> — typed into the browser and sent to your own server only with each translation. It is used for that request and never written to disk or logged. The browser keeps it for the open tab only, unless you tick “remember”.</span>
+                <span data-l="zh" lang="zh-Hant"><strong>Anthropic key</strong>——在瀏覽器中輸入，只在每次翻譯時送到你自己的伺服器，僅用於該次請求，不寫入硬碟、不記錄。瀏覽器只在目前分頁保留它，除非你勾選「記住」。</span></li>
+            <li><span data-l="en"><strong>DeepL key</strong> — kept in <code>backend/.env</code> on your own computer.</span>
+                <span data-l="zh" lang="zh-Hant"><strong>DeepL key</strong>——存放在你自己電腦上的 <code>backend/.env</code>。</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>© 2026 Parapaper · <a href="https://github.com/LittleBlack0001/parapaper/blob/main/LICENSE">AGPL-3.0</a> · <a href="https://github.com/LittleBlack0001/parapaper">GitHub</a> · <a href="mailto:founder@parapaper.app">founder@parapaper.app</a></p>
+      <p class="muted">
+        <span data-l="en">For users 18 and older. Translation by pdf2zh (PDFMathTranslate), also AGPL-3.0.</span>
+        <span data-l="zh" lang="zh-Hant">僅供 18 歲以上使用。翻譯由 pdf2zh（PDFMathTranslate）提供，同樣採 AGPL-3.0 授權。</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var titles = {
+        en: 'Parapaper — Bilingual translation for academic papers',
+        zh: 'Parapaper — 學術論文雙語對照翻譯，保留排版與公式'
+      };
+      function apply(l) {
+        var root = document.documentElement;
+        root.dataset.lang = l;
+        root.lang = l === 'zh' ? 'zh-Hant' : 'en';
+        document.title = titles[l];
+      }
+      apply(document.documentElement.dataset.lang);
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        var next = document.documentElement.dataset.lang === 'zh' ? 'en' : 'zh';
+        apply(next);
+        try { localStorage.setItem('parapaper.lang', next === 'zh' ? 'zh-Hant' : 'en'); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

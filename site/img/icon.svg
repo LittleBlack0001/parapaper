@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Same mark as the in-app home button: two panes split down the middle,
+       the right one tinted to stand for the translation. -->
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <g fill="none" stroke-linecap="round" stroke-width="20">
+    <rect x="96" y="120" width="320" height="272" rx="28" stroke="#e2e8f0"/>
+    <path d="M256 120v272" stroke="#475569"/>
+    <g stroke="#e2e8f0">
+      <path d="M136 186h72M136 240h72M136 294h52"/>
+    </g>
+    <g stroke="#38bdf8">
+      <path d="M304 186h72M304 240h72M304 294h52"/>
+    </g>
+  </g>
+</svg>
