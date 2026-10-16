@@ -18,7 +18,7 @@
 
 發行壓縮檔已附上建置好的介面，因此**不需要預先安裝任何東西**——不需要 Python，也不需要 Node.js。
 
-1. 從 [Releases 頁面](https://github.com/LittleBlack0001/parapaper/releases)下載 `parapaper-<日期>.zip` 並解壓縮。
+1. 從 [Releases 頁面](https://github.com/LittleBlack0001/parapaper/releases)下載 `parapaper-v<版本>.zip`（例如 `parapaper-v0.1.0.zip`）並解壓縮。
 2. **Windows**——雙擊 `start.bat`。**macOS / Linux**——執行 `./start.sh`。
 
 ### 從 GitHub 原始碼安裝

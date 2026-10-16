@@ -25,7 +25,7 @@ end in `:fx`). Anything else depends on where you get Parapaper from.
 A release zip ships the interface already built, so **nothing needs to be
 installed up front** — no Python, no Node.js.
 
-1. Download `parapaper-<date>.zip` from the [Releases page](https://github.com/LittleBlack0001/parapaper/releases) and unzip it.
+1. Download `parapaper-v<version>.zip` (for example `parapaper-v0.1.0.zip`) from the [Releases page](https://github.com/LittleBlack0001/parapaper/releases) and unzip it.
 2. **Windows** — double-click `start.bat`. **macOS / Linux** — run `./start.sh`.
 
 ### From the GitHub source

@@ -18,7 +18,7 @@
 
 リリース版の zip にはビルド済みのインターフェースが含まれているため、**事前にインストールするものはありません**。Python も Node.js も不要です。
 
-1. [Releases ページ](https://github.com/LittleBlack0001/parapaper/releases)から `parapaper-<日付>.zip` をダウンロードして展開します。
+1. [Releases ページ](https://github.com/LittleBlack0001/parapaper/releases)から `parapaper-v<バージョン>.zip`（例：`parapaper-v0.1.0.zip`）をダウンロードして展開します。
 2. **Windows** — `start.bat` をダブルクリック。**macOS / Linux** — `./start.sh` を実行。
 
 ### GitHub のソースから
