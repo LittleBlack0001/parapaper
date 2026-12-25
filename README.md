@@ -64,6 +64,45 @@ page. Run from a clone, it needs Node.js 20 or newer too.
 > If you would rather set it all up by hand, see [Setup](#setup) below.
 > There is also a [Docker option](#running-with-docker) (not yet tested).
 
+## Reading on a tablet
+
+The computer does the translating; the tablet is a screen for it. Nothing needs
+to be installed on the tablet.
+
+1. On the computer, open **Read this on a tablet** on the start page and press
+   **Allow tablets**. You can do this at any time; nothing has to be restarted.
+2. If Windows Firewall asks about Python, allow it.
+3. The page now shows an address, for example `http://192.168.1.20:8000`.
+   Everyone's is different.
+4. Open that address in the tablet's browser, on the **same Wi‑Fi**.
+
+> **There is no password.** While this is on, anyone on the same Wi‑Fi can open
+> the app, read your library and use up your translation quota. Do it at home,
+> not on café, campus or hotel Wi‑Fi. It is off until you press the button, and
+> off again once you press **Stop allowing** or close the app.
+
+If the tablet cannot connect:
+
+- **The firewall is blocking Python.** Windows Security → Firewall & network
+  protection → Allow an app through firewall, and tick **Private** for Python.
+- **Windows treats your home Wi‑Fi as public.** Set it to **Private** under
+  Settings → Network & internet → Wi‑Fi → your network's properties.
+- **The tablet is on another network**, such as a guest Wi‑Fi or mobile data.
+- **The address changed.** Look at the start page again.
+
+**From any network.** Install [Tailscale](https://tailscale.com) on both devices,
+sign in to the same account, and run this once on the computer:
+
+```bash
+tailscale serve --bg --https=8443 http://127.0.0.1:8000
+```
+
+The start page then shows an `https://` address that never changes, is reachable
+only by your own devices, and can be installed to the home screen for offline
+reading. It works without **Allow tablets** too. Turn it off with
+`tailscale serve --https=8443 off`. Do not use `tailscale funnel`: that publishes
+the app to the whole internet.
+
 ## Building the launcher and the icons
 
 Both are optional — everything runs from source without them.

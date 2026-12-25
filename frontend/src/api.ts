@@ -202,6 +202,40 @@ export async function detectLanguage(file: File): Promise<string | null> {
   }
 }
 
+export interface NetworkInfo {
+  /** False in a container and in development, where sharing cannot work. */
+  canShare: boolean
+  /** Whether other devices on this network can connect right now. */
+  lan: boolean
+  /** Addresses on the local network. Empty unless `lan`. */
+  urls: string[]
+  /**
+   * A Tailscale address for this machine, when one is available.
+   *
+   * Better than any LAN URL: the name never changes, and it works away from
+   * home. An https:// one also means the app can be installed to a home screen.
+   */
+  tailscale: string | null
+}
+
+/** Addresses this machine is reachable at from other devices. */
+export async function getNetwork(): Promise<NetworkInfo> {
+  const res = await fetch('/api/network')
+  if (!res.ok) throw new Error(`network: ${res.status}`)
+  return res.json()
+}
+
+/** Let devices on the same network connect, or stop letting them. */
+export async function setSharing(lan: boolean): Promise<NetworkInfo> {
+  const res = await fetch('/api/network', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lan }),
+  })
+  if (!res.ok) throw new Error(`network: ${res.status}`)
+  return res.json()
+}
+
 export interface StorageReport {
   papers: number
   /** Total held by the library. Nothing prunes it, so it only grows. */

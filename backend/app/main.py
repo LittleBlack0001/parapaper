@@ -6,6 +6,7 @@ Run from backend/:  uvicorn app.main:app --reload
 from __future__ import annotations
 
 import hashlib
+import asyncio
 import logging
 import mimetypes
 import shutil
@@ -22,6 +23,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 
 from . import languages
+from . import network
 from .config import IN_CONTAINER, STATIC_DIR, STORAGE_DIR, save_deepl_key, settings
 from .jobs import CancelledJob, Job, JobStore
 from .reader import (
@@ -70,10 +72,11 @@ async def lifespan(app: FastAPI):
     if not settings.deepl_configured:
         log.warning("DEEPL_API_KEY is not set — translation will fail until it is.")
     yield
+    await network.sharing.stop()
     store.shutdown()
 
 
-app = FastAPI(title="Parapaper", version="0.1.1", lifespan=lifespan)
+app = FastAPI(title="Parapaper", version="0.2.0", lifespan=lifespan)
 
 # The reader payload is highly repetitive JSON — paragraph text plus per-word
 # boxes — and ran to 282KB uncompressed on a 16-page paper. Text like that
@@ -183,6 +186,61 @@ def set_key(request: Request, data: dict = Body(...)) -> dict:
         "characterCount": usage.character.count,
         "characterLimit": usage.character.limit,
     }
+
+
+async def _network_info(request: Request) -> dict:
+    # Tailscale and the address lookup block, so keep them off the event loop.
+    port = request.scope["server"][1]
+    can_share = STATIC_DIR is not None and not IN_CONTAINER
+    urls: list[str] = []
+    if can_share and network.sharing.on:
+        # Looked up each time: the machine may have moved to another network.
+        lan = await asyncio.to_thread(network.lan_addresses)
+        tail = await asyncio.to_thread(network.tailscale_address)
+        opened = await network.sharing.start(app, port, lan + ([tail] if tail else []))
+        urls = [f"http://{a}:{port}" for a in opened if a in lan]
+    return {
+        # Off in a container, which cannot see the host's addresses, and in
+        # development, where this process does not serve the interface.
+        "canShare": can_share,
+        "lan": network.sharing.on,
+        "urls": urls,
+        # A stable name that also works away from home, when one is available.
+        "tailscale": await asyncio.to_thread(network.tailscale_url, port, network.sharing.on)
+        if can_share
+        else None,
+    }
+
+
+@app.get("/api/network")
+async def network_info(request: Request) -> dict:
+    """Where a tablet can open this app, if it can.
+
+    Shown on the drop screen so getting the app onto a tablet is a matter of
+    reading a URL, not hunting through network settings.
+    """
+    return await _network_info(request)
+
+
+@app.post("/api/network")
+async def set_network(request: Request, data: dict = Body(...)) -> dict:
+    """Start or stop sharing with the local network.
+
+    Only from this machine: there is no password, so letting others in is a
+    decision for the person sitting at it.
+    """
+    if not _is_local(request):
+        raise HTTPException(403, "This can only be changed on the computer running the app.")
+    if data.get("lan") is True:
+        if STATIC_DIR is None or IN_CONTAINER:
+            raise HTTPException(409, "This copy of the app cannot be shared this way.")
+        port = request.scope["server"][1]
+        lan = await asyncio.to_thread(network.lan_addresses)
+        if not await network.sharing.start(app, port, lan):
+            raise HTTPException(503, "No network address could be opened.")
+    else:
+        await network.sharing.stop()
+    return await _network_info(request)
 
 
 @app.get("/api/languages")

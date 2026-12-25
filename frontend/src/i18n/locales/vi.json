@@ -171,5 +171,20 @@
  "offline.held": "Các dấu đánh dấu chưa được đồng bộ hóa",
  "offline.heldTitle": "Các điểm của bạn được lưu trên thiết bị này và sẽ được gửi đến máy tính của bạn khi máy tính có thể kết nối được.",
  "offline.keptTitle": "Tài liệu này có trên thiết bị này và có thể mở mà không cần kết nối.",
- "offline.keepTitle": "Lưu bài báo này trên thiết bị này để có thể đọc khi không có kết nối."
+ "offline.keepTitle": "Lưu bài báo này trên thiết bị này để có thể đọc khi không có kết nối.",
+ "network.title": "Đọc nội dung này trên máy tính bảng",
+ "network.intro": "Mở một trong các ứng dụng này trên máy tính bảng trong cùng mạng. Quá trình dịch vẫn đang chạy trên máy tính này, vì vậy hãy để máy tính này bật.",
+ "network.copy": "Sao chép",
+ "network.copied": "Đã sao chép",
+ "network.httpsNote": "Nếu sử dụng một địa chỉ không được mã hóa như thế này, trình duyệt sẽ không cho phép ứng dụng được cài đặt lên màn hình chính hoặc hoạt động ngoại tuyến — điều này đòi hỏi phải có HTTPS.",
+ "network.securityNote": "Bất kỳ ai trong cùng mạng đều có thể truy cập ứng dụng này; ứng dụng không yêu cầu mật khẩu.",
+ "network.tailscaleTitle": "Về Tailscale — hoạt động ở mọi nơi",
+ "network.tailscaleSecure": "Địa chỉ này hoạt động trên mọi mạng, không chỉ riêng mạng này, và có thể được cài đặt trên màn hình chính của máy tính bảng. Chỉ các thiết bị của chính bạn mới có thể truy cập vào địa chỉ này.",
+ "network.tailscalePlain": "Địa chỉ này hoạt động trên bất kỳ mạng nào, không chỉ riêng mạng này, và vẫn hoạt động bình thường ngay cả khi bộ định tuyến của bạn thay đổi các địa chỉ dưới đây. Chỉ các thiết bị của chính bạn mới có thể truy cập được địa chỉ này.",
+ "network.introAlso": "Trên cùng mạng với máy tính này, các địa chỉ sau đây cũng hoạt động:",
+ "network.off": "Hiện chỉ máy tính này mở được ứng dụng. Để đọc trên máy tính bảng cùng mạng Wi-Fi, hãy cho phép tại đây. Ứng dụng không có mật khẩu, vì vậy chỉ làm điều này trên mạng bạn tin cậy.",
+ "network.allow": "Cho phép máy tính bảng",
+ "network.stop": "Ngừng cho phép",
+ "network.onNote": "Nếu Tường lửa Windows hỏi, hãy cho phép truy cập. Tùy chọn này tự tắt khi đóng ứng dụng.",
+ "network.failed": "Không bật được. Hãy kiểm tra xem máy tính này đã kết nối mạng chưa."
 }

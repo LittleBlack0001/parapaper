@@ -113,11 +113,11 @@ export default function Toolbar({
     // item defaults to min-width:auto, so without it the bar reports its full
     // content width, the wrapping header pushes it onto a line of its own, and
     // the document jumps down by a row every time you pick up the pen.
-    // basis-full below a wide desktop: sharing the row works when there is
-    // room, but in a narrow window the bar was squeezed until only the first
-    // tool was left and the rest had scrolled out of sight with no scrollbar to
-    // hint at it. Its own full row keeps every tool reachable, and because the
-    // row exists in every mode the header still never changes height.
+    // basis-full below a desktop width: sharing the row works when there is
+    // room, but on a tablet — portrait especially — the bar was squeezed until
+    // only 選取 was left and the other tools were scrolled out of sight with no
+    // scrollbar to hint at it. Its own full row keeps every tool reachable, and
+    // because the row exists in every mode the header still never changes height.
     <div className="no-scrollbar flex min-w-0 flex-1 basis-full flex-nowrap items-center gap-3 overflow-x-auto 2xl:basis-auto">
       <div className="flex shrink-0 gap-1 rounded-lg bg-slate-100 p-0.5">
         {TOOLS.map((item) => (
@@ -125,7 +125,7 @@ export default function Toolbar({
             key={item.id}
             onClick={() => setTool(item.id)}
             title={t(item.hint)}
-            className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors coarse:min-h-[44px] coarse:px-4 ${
               tool === item.id
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -161,7 +161,7 @@ export default function Toolbar({
             <button
               onClick={() => setStraight(false)}
               title={t('mode.freeHint')}
-              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors coarse:min-h-[44px] coarse:px-4 ${
                 !straight ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -170,7 +170,7 @@ export default function Toolbar({
             <button
               onClick={() => setStraight(true)}
               title={t('mode.straightHint')}
-              className={`flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors ${
+              className={`flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors coarse:min-h-[44px] coarse:px-4 ${
                 straight ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -188,7 +188,7 @@ export default function Toolbar({
                   onClick={() => setColor(c)}
                   aria-label={t('palette.colorAria', { hex: c })}
                   title={c}
-                  className={`block h-5 w-5 rounded-full border-2 transition-transform ${
+                  className={`block h-5 w-5 rounded-full border-2 transition-transform coarse:h-9 coarse:w-9 ${
                     color === c ? 'scale-110 border-slate-700' : 'border-slate-200'
                   }`}
                   style={{ background: c }}
@@ -253,7 +253,7 @@ export default function Toolbar({
           <button
             onClick={() => setEraseMode('stroke')}
             title={t('eraser.wholeHint')}
-            className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors coarse:min-h-[44px] coarse:px-4 ${
               eraseMode === 'stroke'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -264,7 +264,7 @@ export default function Toolbar({
           <button
             onClick={() => setEraseMode('partial')}
             title={t('eraser.partialHint')}
-            className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold transition-colors coarse:min-h-[44px] coarse:px-4 ${
               eraseMode === 'partial'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -304,7 +304,7 @@ function IconButton({
       disabled={disabled}
       title={label}
       aria-label={label}
-      className="rounded p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30 disabled:hover:bg-transparent"
+      className="rounded p-1 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30 disabled:hover:bg-transparent coarse:min-h-[44px] coarse:min-w-[44px] coarse:p-3"
     >
       <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
         {children}

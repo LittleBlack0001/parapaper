@@ -171,5 +171,20 @@
  "offline.held": "Tanda-tanda belum disinkronkan",
  "offline.heldTitle": "Nilai Anda disimpan di perangkat ini dan akan dikirim ke komputer Anda saat komputer tersebut dapat diakses.",
  "offline.keptTitle": "Dokumen ini ada di perangkat ini dan dapat dibuka tanpa koneksi.",
- "offline.keepTitle": "Simpan makalah ini di perangkat ini agar dapat dibaca tanpa koneksi internet."
+ "offline.keepTitle": "Simpan makalah ini di perangkat ini agar dapat dibaca tanpa koneksi internet.",
+ "network.title": "Baca ini di tablet",
+ "network.intro": "Buka salah satu dari aplikasi ini di tablet yang terhubung ke jaringan yang sama. Proses terjemahan masih berjalan di komputer ini, jadi biarkan komputer tetap menyala.",
+ "network.copy": "Salin",
+ "network.copied": "Telah disalin",
+ "network.httpsNote": "Jika menggunakan alamat biasa seperti ini, browser tidak akan mengizinkan aplikasi diinstal di layar beranda atau berfungsi secara offline — hal tersebut memerlukan HTTPS.",
+ "network.securityNote": "Siapa pun yang berada di jaringan yang sama dapat mengaksesnya; tidak ada kata sandi.",
+ "network.tailscaleTitle": "Melalui Tailscale — berfungsi di mana saja",
+ "network.tailscaleSecure": "Alamat ini berfungsi dari jaringan mana pun, bukan hanya jaringan ini, dan dapat dipasang di layar beranda tablet. Hanya perangkat Anda sendiri yang dapat mengaksesnya.",
+ "network.tailscalePlain": "Alamat ini berfungsi dari jaringan mana pun, bukan hanya jaringan ini, dan tetap berfungsi meskipun router Anda mengubah alamat-alamat di bawah ini. Hanya perangkat milik Anda sendiri yang dapat mengaksesnya.",
+ "network.introAlso": "Di jaringan yang sama dengan komputer ini, alamat-alamat berikut ini juga berfungsi:",
+ "network.off": "Saat ini hanya komputer ini yang dapat membuka aplikasi. Untuk membaca di tablet pada Wi-Fi yang sama, izinkan di sini. Tidak ada kata sandi, jadi lakukan ini hanya di jaringan yang Anda percaya.",
+ "network.allow": "Izinkan tablet",
+ "network.stop": "Berhenti mengizinkan",
+ "network.onNote": "Jika Windows Firewall bertanya, izinkan akses. Ini mati lagi saat aplikasi ditutup.",
+ "network.failed": "Tidak dapat diaktifkan. Pastikan komputer ini terhubung ke jaringan."
 }

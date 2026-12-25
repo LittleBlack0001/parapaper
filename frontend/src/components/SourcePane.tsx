@@ -262,12 +262,13 @@ function PageCanvas({
   }
 
   /**
-   * Click glossing, alongside the hover version.
+   * Tap glossing. A touch screen has no hover at all, so without this the word
+   * lookup simply does not exist on a tablet.
    *
-   * Hovering shows a gloss while the pointer rests on a word; clicking pins it
-   * and pairs the paragraph in one go, which is what you want when reading
-   * rather than skimming. Clicking a spot with no word under it clears the
-   * gloss and leaves the pairing to the paragraph overlay.
+   * The tap also pairs the paragraph — the two are complementary, not
+   * competing, and asking for a separate gesture per feature would be worse on
+   * the device with the least precision. Tapping a spot with no word under it
+   * still pairs, and clears any gloss on screen.
    */
   const onTap = (e: React.MouseEvent) => {
     if (tool !== 'select') return

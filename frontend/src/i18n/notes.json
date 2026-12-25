@@ -175,5 +175,20 @@
  "engine.keyRequired": "Error shown under the empty API key field after the user dropped a PDF with the Claude engine selected but no key entered. The upload was stopped.",
  "engine.continueWith": "Button that resumes translating the PDF the user had dropped, once they have entered their key. {name} is the file name.",
  "engine.rememberKey": "Checkbox label: keep the API key saved in this browser after the tab is closed.",
- "engine.rememberRisk": "Security warning next to the 'remember the key' checkbox: what the risk is, and that leaving it unticked keeps the key only until the browser tab closes."
+ "engine.rememberRisk": "Security warning next to the 'remember the key' checkbox: what the risk is, and that leaving it unticked keeps the key only until the browser tab closes.",
+ "network.title": "Heading of a collapsible panel explaining how to open the app on another device.",
+ "network.intro": "Instructions for opening the app from another device on the same network.",
+ "network.copy": "Button that copies a URL to the clipboard.",
+ "network.copied": "Confirmation that a URL was copied.",
+ "network.httpsNote": "Note that installing as an app requires a secure HTTPS connection.",
+ "network.securityNote": "Security warning that the app has no authentication when opened up to the network.",
+ "network.tailscaleTitle": "Heading for a box offering a Tailscale address. Tailscale is a private network product name — keep it untranslated. The point is that this address works from anywhere, unlike a local network address.",
+ "network.tailscaleSecure": "Explains a Tailscale HTTPS address: usable from any network, installable to a tablet home screen, and reachable only by the user's own devices.",
+ "network.tailscalePlain": "Explains a Tailscale address without HTTPS: usable from any network, survives the home router assigning new addresses, and reachable only by the user's own devices.",
+ "network.introAlso": "Introduces a secondary list of local-network addresses, shown below a better Tailscale address that was already offered above. 'also' means these are the additional, more limited option.",
+ "network.off": "Shown while other devices cannot connect. 'here' is the button right below.",
+ "network.allow": "Button. Lets tablets and other devices on the same network open the app.",
+ "network.stop": "Button. Undoes network.allow.",
+ "network.onNote": "Shown while other devices can connect.",
+ "network.failed": "Shown when network.allow did not work."
 }

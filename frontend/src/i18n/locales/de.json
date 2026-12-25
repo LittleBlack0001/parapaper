@@ -171,5 +171,20 @@
  "offline.held": "Markierungen nicht synchronisiert",
  "offline.heldTitle": "Ihre Lesezeichen werden auf diesem Gerät gespeichert und an Ihren Computer gesendet, sobald dieser erreichbar ist.",
  "offline.keptTitle": "Dieses Dokument befindet sich auf diesem Gerät und lässt sich ohne Internetverbindung öffnen.",
- "offline.keepTitle": "Speichern Sie diesen Artikel auf diesem Gerät, damit er auch ohne Internetverbindung gelesen werden kann."
+ "offline.keepTitle": "Speichern Sie diesen Artikel auf diesem Gerät, damit er auch ohne Internetverbindung gelesen werden kann.",
+ "network.title": "Auf einem Tablet lesen",
+ "network.intro": "Öffnen Sie eine dieser Apps auf einem Tablet im selben Netzwerk. Die Übersetzung läuft weiterhin auf diesem Computer, lassen Sie ihn daher eingeschaltet.",
+ "network.copy": "Kopieren",
+ "network.copied": "Kopiert",
+ "network.httpsNote": "Bei einer unverschlüsselten Adresse wie dieser lassen Browser weder die Installation der App auf dem Startbildschirm noch den Offline-Betrieb zu – dafür ist HTTPS erforderlich.",
+ "network.securityNote": "Jeder im selben Netzwerk kann darauf zugreifen; es gibt kein Passwort.",
+ "network.tailscaleTitle": "Über Tailscale – funktioniert überall",
+ "network.tailscaleSecure": "Diese Adresse funktioniert in jedem Netzwerk, nicht nur in diesem, und kann auf dem Startbildschirm eines Tablets eingerichtet werden. Nur Ihre eigenen Geräte können darauf zugreifen.",
+ "network.tailscalePlain": "Diese Adresse funktioniert in jedem Netzwerk, nicht nur in diesem, und sie bleibt auch dann funktionsfähig, wenn Ihr Router die unten aufgeführten Adressen ändert. Nur Ihre eigenen Geräte können darauf zugreifen.",
+ "network.introAlso": "Im selben Netzwerk wie dieser Computer funktionieren auch folgende Adressen:",
+ "network.off": "Derzeit kann nur dieser Computer die App öffnen. Um auf einem Tablet im selben WLAN zu lesen, erlauben Sie es hier. Es gibt kein Passwort, tun Sie dies also nur in einem Netzwerk, dem Sie vertrauen.",
+ "network.allow": "Tablets erlauben",
+ "network.stop": "Nicht mehr erlauben",
+ "network.onNote": "Falls die Windows-Firewall fragt, erlauben Sie den Zugriff. Beim Schließen der App wird dies wieder ausgeschaltet.",
+ "network.failed": "Konnte nicht eingeschaltet werden. Prüfen Sie, ob dieser Computer mit einem Netzwerk verbunden ist."
 }

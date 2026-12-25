@@ -171,5 +171,20 @@
  "offline.held": "İşaretler senkronize edilmedi",
  "offline.heldTitle": "Notlarınız bu cihaza kaydedilir ve bilgisayarınıza erişim sağlandığında bilgisayarınıza gönderilecektir.",
  "offline.keptTitle": "Bu belge bu cihazda bulunur ve internet bağlantısı olmadan açılır.",
- "offline.keepTitle": "Bu makaleyi bu cihaza kaydedin, böylece internet bağlantısı olmadan da okuyabilirsiniz."
+ "offline.keepTitle": "Bu makaleyi bu cihaza kaydedin, böylece internet bağlantısı olmadan da okuyabilirsiniz.",
+ "network.title": "Bunu bir tablette okuyun",
+ "network.intro": "Aynı ağdaki bir tablette bunlardan birini açın. Çeviri işlemi bu bilgisayarda devam ediyor, bu yüzden bilgisayarı açık bırakın.",
+ "network.copy": "Kopyala",
+ "network.copied": "Kopyalandı",
+ "network.httpsNote": "Bunun gibi şifrelenmemiş bir adres üzerinden tarayıcılar, uygulamanın ana ekrana yüklenmesine veya çevrimdışı çalışmasına izin vermez — bunun için HTTPS gereklidir.",
+ "network.securityNote": "Aynı ağdaki herkes uygulamaya erişebilir; şifre yoktur.",
+ "network.tailscaleTitle": "Tailscale üzerinden — her yerde çalışır",
+ "network.tailscaleSecure": "Bu adres sadece bu ağdan değil, herhangi bir ağdan çalışır ve tabletin ana ekranına eklenebilir. Yalnızca kendi cihazlarınız bu adrese erişebilir.",
+ "network.tailscalePlain": "Bu adres sadece bu ağdan değil, herhangi bir ağdan çalışır ve yönlendiriciniz aşağıdaki adresleri değiştirdiğinde de çalışmaya devam eder. Adrese yalnızca kendi cihazlarınız erişebilir.",
+ "network.introAlso": "Bu bilgisayarla aynı ağda şunlar da çalışır:",
+ "network.off": "Şu anda uygulamayı yalnızca bu bilgisayar açabilir. Aynı Wi-Fi ağındaki bir tablette okumak için buradan izin verin. Parola yoktur; bunu yalnızca güvendiğiniz bir ağda yapın.",
+ "network.allow": "Tabletlere izin ver",
+ "network.stop": "İzni kaldır",
+ "network.onNote": "Windows Güvenlik Duvarı sorarsa erişime izin verin. Uygulama kapanınca bu ayar kapanır.",
+ "network.failed": "Açılamadı. Bu bilgisayarın bir ağa bağlı olduğunu kontrol edin."
 }

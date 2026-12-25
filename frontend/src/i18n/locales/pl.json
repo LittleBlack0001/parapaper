@@ -171,5 +171,20 @@
  "offline.held": "Znaczniki nie zostały zsynchronizowane",
  "offline.heldTitle": "Twoje oceny są zapisywane na tym urządzeniu i zostaną przesłane na komputer, gdy będzie on dostępny.",
  "offline.keptTitle": "Ten dokument znajduje się na tym urządzeniu i otwiera się bez połączenia z internetem.",
- "offline.keepTitle": "Zapisz ten artykuł na tym urządzeniu, aby można go było przeczytać bez połączenia z internetem."
+ "offline.keepTitle": "Zapisz ten artykuł na tym urządzeniu, aby można go było przeczytać bez połączenia z internetem.",
+ "network.title": "Przeczytaj to na tablecie",
+ "network.intro": "Otwórz jedną z tych aplikacji na tablecie podłączonym do tej samej sieci. Tłumaczenie nadal działa na tym komputerze, więc pozostaw go włączony.",
+ "network.copy": "Kopiuj",
+ "network.copied": "Skopiowano",
+ "network.httpsNote": "W przypadku zwykłego adresu, takiego jak ten, przeglądarki nie pozwolą na zainstalowanie aplikacji na ekranie głównym ani na korzystanie z niej w trybie offline — do tego potrzebne jest połączenie HTTPS.",
+ "network.securityNote": "Każdy użytkownik w tej samej sieci może uzyskać do niej dostęp; nie ma hasła.",
+ "network.tailscaleTitle": "Przez Tailscale — działa wszędzie",
+ "network.tailscaleSecure": "Adres ten działa z dowolnej sieci, nie tylko z tej, i można go dodać do ekranu głównego tabletu. Dostęp do niego mają wyłącznie Twoje własne urządzenia.",
+ "network.tailscalePlain": "Ten adres działa z dowolnej sieci, nie tylko z tej, i nadal działa, nawet gdy router zmieni poniższe adresy. Dostęp do niego mają wyłącznie Twoje własne urządzenia.",
+ "network.introAlso": "W tej samej sieci co ten komputer działają również następujące adresy:",
+ "network.off": "Obecnie aplikację można otworzyć tylko na tym komputerze. Aby czytać na tablecie w tej samej sieci Wi-Fi, zezwól na to tutaj. Aplikacja nie ma hasła, więc rób to tylko w zaufanej sieci.",
+ "network.allow": "Zezwól na tablety",
+ "network.stop": "Przestań zezwalać",
+ "network.onNote": "Jeśli zapyta Zapora systemu Windows, zezwól na dostęp. Opcja wyłącza się po zamknięciu aplikacji.",
+ "network.failed": "Nie udało się włączyć. Sprawdź, czy ten komputer jest połączony z siecią."
 }

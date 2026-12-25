@@ -171,5 +171,20 @@
  "offline.held": "Markeringen niet gesynchroniseerd",
  "offline.heldTitle": "Uw markeringen worden op dit apparaat opgeslagen en worden naar uw computer verzonden zodra deze bereikbaar is.",
  "offline.keptTitle": "Dit document staat op dit apparaat en kan zonder internetverbinding worden geopend.",
- "offline.keepTitle": "Sla dit document op dit apparaat op, zodat het zonder internetverbinding kan worden gelezen."
+ "offline.keepTitle": "Sla dit document op dit apparaat op, zodat het zonder internetverbinding kan worden gelezen.",
+ "network.title": "Lees dit op een tablet",
+ "network.intro": "Open een van deze apps op een tablet die zich in hetzelfde netwerk bevindt. De vertaling wordt nog steeds op deze computer uitgevoerd, dus laat deze aanstaan.",
+ "network.copy": "Kopiëren",
+ "network.copied": "Gekopieerd",
+ "network.httpsNote": "Via een onbeveiligd adres zoals dit zullen browsers niet toestaan dat de app op het startscherm wordt geïnstalleerd of offline werkt — daarvoor is HTTPS nodig.",
+ "network.securityNote": "Iedereen op hetzelfde netwerk heeft toegang; er is geen wachtwoord.",
+ "network.tailscaleTitle": "Over Tailscale — werkt overal",
+ "network.tailscaleSecure": "Dit adres werkt vanaf elk netwerk, niet alleen vanaf dit netwerk, en kan op het startscherm van een tablet worden geïnstalleerd. Alleen uw eigen apparaten hebben er toegang toe.",
+ "network.tailscalePlain": "Dit adres werkt vanaf elk netwerk, niet alleen vanaf dit netwerk, en het blijft werken wanneer je router de onderstaande adressen wijzigt. Alleen je eigen apparaten kunnen het bereiken.",
+ "network.introAlso": "Op hetzelfde netwerk als deze computer werken deze ook:",
+ "network.off": "Op dit moment kan alleen deze computer de app openen. Sta het hier toe om op een tablet op hetzelfde wifi-netwerk te lezen. Er is geen wachtwoord, dus doe dit alleen op een netwerk dat u vertrouwt.",
+ "network.allow": "Tablets toestaan",
+ "network.stop": "Niet meer toestaan",
+ "network.onNote": "Sta toegang toe als Windows Firewall erom vraagt. Dit gaat uit zodra de app wordt gesloten.",
+ "network.failed": "Inschakelen is mislukt. Controleer of deze computer met een netwerk is verbonden."
 }

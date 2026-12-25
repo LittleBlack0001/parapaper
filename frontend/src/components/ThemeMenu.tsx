@@ -44,7 +44,7 @@ export default function ThemeMenu({ compact = false }: { compact?: boolean }) {
         onClick={() => setPref(next)}
         title={`${t('theme.label')}:${label(pref)}`}
         aria-label={`${t('theme.label')}:${label(pref)}`}
-        className="rounded p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+        className="rounded p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 coarse:min-h-[44px] coarse:min-w-[44px] coarse:p-3"
       >
         {icon}
       </button>

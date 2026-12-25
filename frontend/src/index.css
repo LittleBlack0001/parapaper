@@ -101,6 +101,16 @@
 }
 
 /*
+ * `coarse:` — styles that apply only to imprecise pointers (a finger).
+ *
+ * Used to grow controls to the 44px touch guideline on tablets without
+ * loosening the desktop toolbar, which is comfortable at 28px with a cursor.
+ * Keyed on the pointer rather than the viewport: a small window on a desktop
+ * is still driven by a mouse.
+ */
+@custom-variant coarse (@media (pointer: coarse));
+
+/*
  * A scroll container with no visible scrollbar.
  *
  * The toolbar scrolls sideways when a drawing tool adds its controls. On a

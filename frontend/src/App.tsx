@@ -4,6 +4,7 @@ import EnginePicker from './components/EnginePicker'
 import LanguageMismatch from './components/LanguageMismatch'
 import LanguagePicker from './components/LanguagePicker'
 import Library from './components/Library'
+import NetworkPanel from './components/NetworkPanel'
 import Reader from './components/Reader'
 import SetupDialog from './components/SetupDialog'
 import StoragePanel from './components/StoragePanel'
@@ -583,6 +584,7 @@ export default function App() {
                     onContinue={continueBlocked}
                   />
                   <Dropzone onFile={start} maxUploadMb={health?.maxUploadMb ?? 50} />
+                  <NetworkPanel />
                   <StoragePanel onPurged={refreshLibrary} />
                 </>
               )}
@@ -671,7 +673,7 @@ function OfflineBanner({ onRetry }: { onRetry: () => Promise<boolean> }) {
             setTrying(false)
           }}
           disabled={trying}
-          className="shrink-0 rounded-lg bg-amber-600 px-3 py-1 text-xs font-medium text-white hover:bg-amber-700 disabled:opacity-60"
+          className="shrink-0 rounded-lg bg-amber-600 px-3 py-1 text-xs font-medium text-white hover:bg-amber-700 disabled:opacity-60 coarse:min-h-[44px] coarse:px-4"
         >
           {trying ? t('offline.retrying') : t('offline.retry')}
         </button>

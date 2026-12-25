@@ -171,5 +171,20 @@
  "offline.held": "标记未同步",
  "offline.heldTitle": "您的标记已保存在本设备上，并在与计算机建立连接后自动发送至该计算机。",
  "offline.keptTitle": "该文档存储在此设备上，无需联网即可打开。",
- "offline.keepTitle": "将本文保存到此设备上，以便在断网时阅读。"
+ "offline.keepTitle": "将本文保存到此设备上，以便在断网时阅读。",
+ "network.title": "在平板电脑上阅读本文",
+ "network.intro": "在同一网络内的平板电脑上打开其中一个链接。翻译任务仍在此台电脑上运行，因此请保持该电脑开机。",
+ "network.copy": "复制",
+ "network.copied": "已复制",
+ "network.httpsNote": "如果使用像这样的明文地址，浏览器将不允许将应用安装到主屏幕，也不允许其离线运行——这需要 HTTPS。",
+ "network.securityNote": "同一网络中的任何人都可以访问该应用；该应用未设置密码。",
+ "network.tailscaleTitle": "通过 Tailscale — 随时随地都能使用",
+ "network.tailscaleSecure": "该地址可在任何网络中使用，而不仅限于本网络，并且可以安装到平板电脑的主屏幕上。只有您自己的设备才能访问它。",
+ "network.tailscalePlain": "该地址在任何网络中均可使用，而不仅限于当前网络，即使您的路由器更改了下方的地址，它仍能正常工作。只有您自己的设备才能访问该地址。",
+ "network.introAlso": "在与这台计算机处于同一网络中，以下地址同样有效：",
+ "network.off": "目前只有这台电脑能打开本程序。要在同一 Wi-Fi 的平板上阅读，请在这里开放。本程序没有密码，请只在你信任的网络上开放。",
+ "network.allow": "允许平板连接",
+ "network.stop": "停止开放",
+ "network.onNote": "如果 Windows 防火墙询问，请允许访问。关闭程序后会自动停止开放。",
+ "network.failed": "无法开放。请确认这台电脑已连接网络。"
 }

@@ -171,5 +171,20 @@
  "offline.held": "標記待同步",
  "offline.heldTitle": "你的標記已存在這台裝置上,連上電腦時會自動同步過去。",
  "offline.keptTitle": "這篇已在這台裝置上,沒有網路也能開啟。",
- "offline.keepTitle": "把這篇存到這台裝置上,沒有網路也能閱讀。"
+ "offline.keepTitle": "把這篇存到這台裝置上,沒有網路也能閱讀。",
+ "network.title": "在平板上閱讀",
+ "network.intro": "請在同一網路範圍內的平板電腦上開啟其中一個連結。翻譯程序仍會在這台電腦上執行，因此請保持電腦開機狀態。",
+ "network.copy": "複製",
+ "network.copied": "已複製",
+ "network.httpsNote": "若使用此類未加密的網址，瀏覽器將不允許將應用程式安裝至主畫面，亦無法離線運作——這需要 HTTPS 連線。",
+ "network.securityNote": "同一網路上的任何人都能存取該應用程式；該應用程式未設定密碼。",
+ "network.tailscaleTitle": "透過 Tailscale — 在任何地方都能用",
+ "network.tailscaleSecure": "這個網址在任何網路下都能使用,不限於目前這個網路,而且可以安裝到平板的主畫面。只有你自己的裝置連得到。",
+ "network.tailscalePlain": "這個網址在任何網路下都能使用,不限於目前這個網路,而且路由器更換位址後依然有效。只有你自己的裝置連得到。",
+ "network.introAlso": "若與這台電腦在同一個網路,以下網址也可以使用:",
+ "network.off": "目前只有這台電腦能開啟本程式。要在同一個 Wi-Fi 的平板上閱讀，請在這裡開放。本程式沒有密碼，請只在你信任的網路上開放。",
+ "network.allow": "允許平板連線",
+ "network.stop": "停止開放",
+ "network.onNote": "如果 Windows 防火牆詢問，請允許存取。關閉程式後會自動停止開放。",
+ "network.failed": "無法開放。請確認這台電腦已連上網路。"
 }

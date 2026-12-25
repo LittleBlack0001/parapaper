@@ -171,5 +171,20 @@
  "offline.held": "Marcas no sincronizadas",
  "offline.heldTitle": "Tus notas se guardan en este dispositivo y se enviarán a tu ordenador cuando este esté conectado.",
  "offline.keptTitle": "Este documento está en este dispositivo y se abre sin conexión.",
- "offline.keepTitle": "Guarda este artículo en este dispositivo para poder leerlo sin conexión."
+ "offline.keepTitle": "Guarda este artículo en este dispositivo para poder leerlo sin conexión.",
+ "network.title": "Lee esto en una tableta",
+ "network.intro": "Abre una de estas aplicaciones en una tableta conectada a la misma red. La traducción sigue ejecutándose en este ordenador, así que déjalo encendido.",
+ "network.copy": "Copiar",
+ "network.copied": "Copiada",
+ "network.httpsNote": "Si se utiliza una dirección sin cifrar como esta, los navegadores no permitirán que la aplicación se instale en la pantalla de inicio ni que funcione sin conexión; para ello es necesario el protocolo HTTPS.",
+ "network.securityNote": "Cualquier persona que se encuentre en la misma red puede acceder a ella; no hay contraseña.",
+ "network.tailscaleTitle": "A través de Tailscale: funciona en cualquier lugar",
+ "network.tailscaleSecure": "Esta dirección funciona desde cualquier red, no solo desde esta, y se puede añadir a la pantalla de inicio de una tableta. Solo tus propios dispositivos pueden acceder a ella.",
+ "network.tailscalePlain": "Esta dirección funciona desde cualquier red, no solo desde esta, y sigue funcionando cuando tu router cambia las direcciones que aparecen a continuación. Solo tus propios dispositivos pueden acceder a ella.",
+ "network.introAlso": "En la misma red que este ordenador, estas también funcionan:",
+ "network.off": "Ahora mismo solo este ordenador puede abrir la aplicación. Para leer en una tableta en la misma red Wi-Fi, permítelo aquí. No hay contraseña, así que hazlo solo en una red de confianza.",
+ "network.allow": "Permitir tabletas",
+ "network.stop": "Dejar de permitir",
+ "network.onNote": "Si el Firewall de Windows pregunta, permite el acceso. Se desactiva al cerrar la aplicación.",
+ "network.failed": "No se pudo activar. Comprueba que este ordenador esté conectado a una red."
 }

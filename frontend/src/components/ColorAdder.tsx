@@ -75,7 +75,7 @@ export default function ColorAdder({ existing, onPreview, onAdd, disabled }: Pro
         title={t('coloradder.add')}
         aria-label={t('coloradder.add')}
         aria-expanded={open}
-        className="flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-slate-400 text-xs leading-none text-slate-500 hover:border-slate-600 hover:text-slate-800"
+        className="flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-slate-400 text-xs leading-none text-slate-500 hover:border-slate-600 hover:text-slate-800 coarse:h-9 coarse:w-9 coarse:text-base"
       >
         +
       </button>

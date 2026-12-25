@@ -53,7 +53,9 @@ echo   Parapaper is starting on http://localhost:8000
 echo   Close this window to stop.
 echo.
 
-start "" http://localhost:8000
+REM Wait for the server: opened any earlier, the page only says it cannot connect.
+REM No -WindowStyle Hidden: it shares this window, and would hide it too.
+start "" /b powershell -NoProfile -Command "$ProgressPreference = 'SilentlyContinue'; foreach ($i in 1..180) { try { $null = Invoke-WebRequest http://127.0.0.1:8000/api/health -UseBasicParsing -TimeoutSec 2; Start-Process http://localhost:8000; break } catch { Start-Sleep 1 } }"
 "backend\.venv\Scripts\python.exe" -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --app-dir backend
 goto :eof
 

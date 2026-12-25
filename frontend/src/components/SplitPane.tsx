@@ -25,13 +25,27 @@ function loadRatio(): number {
 export default function SplitPane({
   left,
   right,
+  /**
+   * Stack the panes instead of splitting them.
+   *
+   * Two panes at 50% of a portrait tablet give each about 380px, which is
+   * narrower than a PDF page or a readable paragraph. Below the breakpoint the
+   * panes become tabs, so whichever one you are reading gets the full width.
+   */
+  stacked = false,
+  leftLabel,
+  rightLabel,
 }: {
   left: React.ReactNode
   right: React.ReactNode
+  stacked?: boolean
+  leftLabel?: string
+  rightLabel?: string
 }) {
   const { t } = useI18n()
   const [ratio, setRatio] = useState(loadRatio)
   const [dragging, setDragging] = useState(false)
+  const [tab, setTab] = useState<'left' | 'right'>('left')
   const wrapRef = useRef<HTMLDivElement>(null)
 
   const apply = useCallback((next: number) => {
@@ -85,6 +99,41 @@ export default function SplitPane({
 
   const pct = ratio * 100
 
+  if (stacked) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col bg-slate-200">
+        {/* Full-width tabs: 44px tall so they are comfortable to hit. */}
+        <div className="flex shrink-0 gap-px bg-slate-200">
+          {(['left', 'right'] as const).map((side) => (
+            <button
+              key={side}
+              onClick={() => setTab(side)}
+              aria-pressed={tab === side}
+              className={`min-h-[44px] flex-1 text-sm font-semibold transition-colors ${
+                tab === side
+                  ? 'bg-white text-slate-900'
+                  : 'bg-slate-100 text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              {side === 'left' ? leftLabel : rightLabel}
+            </button>
+          ))}
+        </div>
+        {/* Both panes stay mounted: unmounting would drop the PDF render and
+            the scroll position every time you switch. */}
+        <section
+          className={`min-h-0 flex-1 flex-col bg-white ${tab === 'left' ? 'flex' : 'hidden'}`}
+        >
+          {left}
+        </section>
+        <section
+          className={`min-h-0 flex-1 flex-col bg-white ${tab === 'right' ? 'flex' : 'hidden'}`}
+        >
+          {right}
+        </section>
+      </div>
+    )
+  }
 
   return (
     <div ref={wrapRef} className="flex min-h-0 flex-1 bg-slate-200">

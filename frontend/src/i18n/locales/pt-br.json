@@ -171,5 +171,20 @@
  "offline.held": "Marcas não sincronizadas",
  "offline.heldTitle": "Suas notas são salvas neste dispositivo e serão enviadas para o seu computador assim que ele estiver conectado.",
  "offline.keptTitle": "Este documento está neste dispositivo e abre sem conexão.",
- "offline.keepTitle": "Salve este artigo neste dispositivo para que ele possa ser lido sem conexão."
+ "offline.keepTitle": "Salve este artigo neste dispositivo para que ele possa ser lido sem conexão.",
+ "network.title": "Leia isso em um tablet",
+ "network.intro": "Abra um desses aplicativos em um tablet conectado à mesma rede. A tradução continua sendo executada neste computador, portanto, deixe-o ligado.",
+ "network.copy": "Copiar",
+ "network.copied": "Copiado",
+ "network.httpsNote": "Em um endereço simples como este, os navegadores não permitirão que o aplicativo seja instalado na tela inicial nem funcione offline — para isso, é necessário o HTTPS.",
+ "network.securityNote": "Qualquer pessoa na mesma rede pode acessá-lo; não há senha.",
+ "network.tailscaleTitle": "Via Tailscale — funciona em qualquer lugar",
+ "network.tailscaleSecure": "Esse endereço funciona em qualquer rede, não apenas nesta, e pode ser adicionado à tela inicial de um tablet. Somente seus próprios dispositivos podem acessá-lo.",
+ "network.tailscalePlain": "Esse endereço funciona em qualquer rede, não apenas nesta, e continua funcionando mesmo quando seu roteador altera os endereços abaixo. Somente seus próprios dispositivos podem acessá-lo.",
+ "network.introAlso": "Na mesma rede que este computador, estes também funcionam:",
+ "network.off": "No momento, só este computador pode abrir o aplicativo. Para ler em um tablet na mesma rede Wi-Fi, permita aqui. Não há senha, então faça isso apenas em uma rede de confiança.",
+ "network.allow": "Permitir tablets",
+ "network.stop": "Parar de permitir",
+ "network.onNote": "Se o Firewall do Windows perguntar, permita o acesso. Isso é desativado ao fechar o aplicativo.",
+ "network.failed": "Não foi possível ativar. Verifique se este computador está conectado a uma rede."
 }

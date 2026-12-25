@@ -171,5 +171,20 @@
  "offline.held": "Marques non synchronisées",
  "offline.heldTitle": "Vos notes sont enregistrées sur cet appareil et seront envoyées vers votre ordinateur dès qu'il sera accessible.",
  "offline.keptTitle": "Ce document se trouve sur cet appareil et s'ouvre sans connexion.",
- "offline.keepTitle": "Enregistrez cet article sur cet appareil pour pouvoir le lire sans connexion."
+ "offline.keepTitle": "Enregistrez cet article sur cet appareil pour pouvoir le lire sans connexion.",
+ "network.title": "Lire cet article sur une tablette",
+ "network.intro": "Ouvrez l'une de ces applications sur une tablette connectée au même réseau. La traduction continue de s'effectuer sur cet ordinateur ; veillez donc à le laisser allumé.",
+ "network.copy": "Copier",
+ "network.copied": "Copié",
+ "network.httpsNote": "Avec une adresse en clair comme celle-ci, les navigateurs ne permettront pas l'installation de l'application sur l'écran d'accueil ni son fonctionnement hors ligne — cela nécessite le protocole HTTPS.",
+ "network.securityNote": "Toute personne se trouvant sur le même réseau peut y accéder ; il n'y a pas de mot de passe.",
+ "network.tailscaleTitle": "Via Tailscale — fonctionne partout",
+ "network.tailscaleSecure": "Cette adresse fonctionne depuis n'importe quel réseau, pas seulement celui-ci, et peut être ajoutée à l'écran d'accueil d'une tablette. Seuls vos propres appareils peuvent y accéder.",
+ "network.tailscalePlain": "Cette adresse fonctionne depuis n'importe quel réseau, pas seulement celui-ci, et elle continue de fonctionner lorsque votre routeur modifie les adresses ci-dessous. Seuls vos propres appareils peuvent y accéder.",
+ "network.introAlso": "Sur le même réseau que cet ordinateur, celles-ci fonctionnent également :",
+ "network.off": "Pour l'instant, seul cet ordinateur peut ouvrir l'application. Pour lire sur une tablette du même Wi-Fi, autorisez-la ici. Il n'y a pas de mot de passe : ne le faites que sur un réseau de confiance.",
+ "network.allow": "Autoriser les tablettes",
+ "network.stop": "Ne plus autoriser",
+ "network.onNote": "Si le pare-feu Windows le demande, autorisez l'accès. L'option se désactive à la fermeture de l'application.",
+ "network.failed": "Activation impossible. Vérifiez que cet ordinateur est connecté à un réseau."
 }

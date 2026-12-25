@@ -42,6 +42,80 @@ interface Props {
 
 const HIGHLIGHTER_ALPHA = 0.35
 
+/** How long touch stays ignored after the stylus was last used. */
+const PEN_PRIORITY_MS = 700
+
+/**
+ * Whether a stylus has ever been used on this device.
+ *
+ * It decides what a single finger does while a drawing tool is selected: on a
+ * device with a stylus the finger scrolls the page (you draw with the pen), but
+ * on one without, the finger has to draw or there would be no way to annotate
+ * at all. Remembered across reloads so the behaviour does not flip back every
+ * time the page is opened.
+ */
+const STYLUS_KEY = 'paper-translator.stylusSeen'
+
+function stylusSeen(): boolean {
+  try {
+    return localStorage.getItem(STYLUS_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function rememberStylus() {
+  try {
+    localStorage.setItem(STYLUS_KEY, '1')
+  } catch {
+    // Private mode: the finger just keeps drawing until a pen is used again.
+  }
+}
+
+/** Nearest ancestor that actually scrolls, so a finger drag can move it. */
+function scrollParent(el: HTMLElement | null): HTMLElement | null {
+  for (let n = el?.parentElement ?? null; n; n = n.parentElement) {
+    const s = getComputedStyle(n)
+    if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight) return n
+    if (/(auto|scroll)/.test(s.overflowX) && n.scrollWidth > n.clientWidth) return n
+  }
+  return null
+}
+
+/** Per-frame decay of a flick, and the speed below which it stops. */
+const GLIDE_DECAY = 0.94
+const GLIDE_MIN = 0.02
+
+interface Pan {
+  el: HTMLElement
+  /** Where the gesture started, and the scroll position it started from. */
+  x: number
+  y: number
+  left: number
+  top: number
+  /** Previous sample, for velocity. */
+  px: number
+  py: number
+  t: number
+  vx: number
+  vy: number
+}
+
+/**
+ * Width multiplier from stylus pressure.
+ *
+ * Devices with no pressure sensor report a flat 0.5, so this returns 1 for
+ * them and the stroke behaves exactly as before. A real stylus maps its range
+ * onto 0.6–1.6, which is enough variation to feel responsive without letting a
+ * light touch produce a line too faint to see.
+ */
+function penScale(e: React.PointerEvent): number {
+  if (e.pointerType !== 'pen') return 1
+  const p = e.pressure
+  if (!p || p === 0.5) return 1
+  return 0.6 + p * 1.0
+}
+
 /** Snap increment when constraining a straight line: 45°. */
 const SNAP_RADIANS = Math.PI / 4
 
@@ -161,6 +235,25 @@ export default function AnnotationCanvas({
   const drawing = useRef<Stroke | null>(null)
   /** Anchor of the current straight line, in stored units. */
   const anchor = useRef<[number, number] | null>(null)
+  /**
+   * When a stylus was last seen.
+   *
+   * Palm rejection: resting a hand on the screen while writing produces touch
+   * events alongside the pen's. Once a pen has been used, touch input is
+   * ignored for a short while — long enough to cover the pauses between
+   * strokes, short enough that putting the pen down and using a finger still
+   * works without waiting.
+   */
+  const lastPenAt = useRef(0)
+  /** Set once a stylus has been seen; see STYLUS_KEY. */
+  const hasPen = useRef(stylusSeen())
+  /** Live touch points, keyed by pointerId, for centroid panning. */
+  const touches = useRef(new Map<number, { x: number; y: number }>())
+  const pan = useRef<Pan | null>(null)
+  const glide = useRef(0)
+
+  // A flick keeps scrolling after the finger leaves; drop it on unmount.
+  useEffect(() => () => cancelAnimationFrame(glide.current), [])
 
   const repaint = useCallback(() => {
     const canvas = canvasRef.current
@@ -188,6 +281,82 @@ export default function AnnotationCanvas({
   const toStored = (e: React.PointerEvent): [number, number] => {
     const r = canvasRef.current!.getBoundingClientRect()
     return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale + offsetY]
+  }
+
+  /** Records that the stylus is in use, which touch input then defers to. */
+  const notePen = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'pen') return
+    lastPenAt.current = Date.now()
+    if (!hasPen.current) {
+      hasPen.current = true
+      rememberStylus()
+    }
+  }
+
+  /** True when this event should be ignored as a resting palm. */
+  const isPalm = (e: React.PointerEvent) =>
+    e.pointerType === 'touch' && Date.now() - lastPenAt.current < PEN_PRIORITY_MS
+
+  const centroid = (): [number, number] => {
+    const pts = [...touches.current.values()]
+    if (!pts.length) return [0, 0]
+    const n = pts.length
+    return [
+      pts.reduce((a, p) => a + p.x, 0) / n,
+      pts.reduce((a, p) => a + p.y, 0) / n,
+    ]
+  }
+
+  const beginPan = (cx: number, cy: number): boolean => {
+    cancelAnimationFrame(glide.current)
+    glide.current = 0
+    const el = scrollParent(canvasRef.current)
+    if (!el) return false
+    pan.current = {
+      el,
+      x: cx,
+      y: cy,
+      left: el.scrollLeft,
+      top: el.scrollTop,
+      px: cx,
+      py: cy,
+      t: performance.now(),
+      vx: 0,
+      vy: 0,
+    }
+    return true
+  }
+
+  const movePan = (cx: number, cy: number) => {
+    const p = pan.current
+    if (!p) return
+    const now = performance.now()
+    const dt = Math.max(1, now - p.t)
+    p.vx = (p.px - cx) / dt
+    p.vy = (p.py - cy) / dt
+    p.el.scrollLeft = p.left - (cx - p.x)
+    p.el.scrollTop = p.top - (cy - p.y)
+    p.px = cx
+    p.py = cy
+    p.t = now
+  }
+
+  /** Carry the flick on for a moment so the page does not stop dead. */
+  const endPan = () => {
+    const p = pan.current
+    pan.current = null
+    if (!p || Math.hypot(p.vx, p.vy) < 0.08) return
+    let { vx, vy } = p
+    const el = p.el
+    const step = () => {
+      vx *= GLIDE_DECAY
+      vy *= GLIDE_DECAY
+      el.scrollLeft += vx * 16
+      el.scrollTop += vy * 16
+      glide.current =
+        Math.hypot(vx, vy) > GLIDE_MIN ? requestAnimationFrame(step) : 0
+    }
+    glide.current = requestAnimationFrame(step)
   }
 
   /** Throw away a stroke in progress without committing it. */
@@ -222,6 +391,26 @@ export default function AnnotationCanvas({
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (tool === 'select') return
+    notePen(e)
+
+    if (e.pointerType === 'touch') {
+      if (isPalm(e)) return
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // One finger scrolls once this device has a stylus; before then it draws,
+      // or a tablet without a pen could not annotate at all. Two fingers always
+      // scroll, which is the escape hatch on those devices.
+      if (hasPen.current || touches.current.size >= 2) {
+        abandon()
+        const [cx, cy] = centroid()
+        if (beginPan(cx, cy)) {
+          canvasRef.current?.setPointerCapture?.(e.pointerId)
+          return
+        }
+        // Nothing to scroll: fall through and let the finger draw.
+      }
+    }
+
     e.preventDefault()
     canvasRef.current?.setPointerCapture(e.pointerId)
     const [x, y] = toStored(e)
@@ -236,8 +425,10 @@ export default function AnnotationCanvas({
       id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
       tool,
       color,
-      // Stored in stored units so zoom doesn't change thickness.
-      width: size / scale,
+      // Stored in stored units so zoom doesn't change thickness. A stylus
+      // scales it by how hard you are pressing; everything else reports a
+      // constant 0.5, so this leaves mouse and finger strokes untouched.
+      width: (size * penScale(e)) / scale,
       page,
       points: [x, y],
     }
@@ -246,6 +437,17 @@ export default function AnnotationCanvas({
 
   const onPointerMove = (e: React.PointerEvent) => {
     if (tool === 'select') return
+    notePen(e)
+
+    if (e.pointerType === 'touch' && touches.current.has(e.pointerId)) {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (pan.current) {
+        const [cx, cy] = centroid()
+        movePan(cx, cy)
+        return
+      }
+    }
+    if (isPalm(e)) return
     const [x, y] = toStored(e)
 
     if (tool === 'eraser') {
@@ -277,13 +479,29 @@ export default function AnnotationCanvas({
     repaint()
   }
 
-  /** Give up the pointer capture, whether or not we still hold it. */
+  /** Give up the pointer and update the pan gesture for a lifted finger. */
   const release = (e: React.PointerEvent) => {
     try {
       canvasRef.current?.releasePointerCapture?.(e.pointerId)
     } catch {
       // Already released, or never captured. Either way there is nothing to do.
     }
+    touches.current.delete(e.pointerId)
+    const p = pan.current
+    if (!p) return
+    if (touches.current.size === 0) {
+      endPan()
+      return
+    }
+    // Lifting one of two fingers moves the centroid. Re-anchor to it, or the
+    // page would jump by half the distance between them.
+    const [cx, cy] = centroid()
+    p.x = cx
+    p.y = cy
+    p.px = cx
+    p.py = cy
+    p.left = p.el.scrollLeft
+    p.top = p.el.scrollTop
   }
 
   const finish = (e: React.PointerEvent) => {
@@ -296,12 +514,13 @@ export default function AnnotationCanvas({
   }
 
   /**
-   * The browser took the gesture away — an alt-tab, a drag leaving the window,
+   * The browser took the gesture away — a system edge swipe, a palm landing,
    * the page scrolling under us.
    *
-   * Without this the capture is never released, and a device that reuses one
-   * pointerId (a drawing tablet does) then has every later event routed to
-   * this canvas: the pen still draws but no longer reaches the toolbar.
+   * Without this the capture was never released. A stylus keeps one stable
+   * pointerId, so a single cancelled stroke left every later pen event routed
+   * to this canvas: the pen went dead on the toolbar and only a finger still
+   * worked. That is the whole bug.
    */
   const cancelled = (e: React.PointerEvent) => {
     release(e)
@@ -318,6 +537,10 @@ export default function AnnotationCanvas({
       onPointerMove={onPointerMove}
       onPointerUp={finish}
       onPointerCancel={cancelled}
+      onLostPointerCapture={(e) => {
+        touches.current.delete(e.pointerId)
+        if (pan.current && touches.current.size === 0) endPan()
+      }}
       onPointerLeave={(e) => drawing.current && finish(e)}
       className="absolute left-0 top-0"
       style={{

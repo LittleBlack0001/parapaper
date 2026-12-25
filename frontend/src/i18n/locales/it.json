@@ -171,5 +171,20 @@
  "offline.held": "Segni non sincronizzati",
  "offline.heldTitle": "I tuoi voti vengono salvati su questo dispositivo e verranno inviati al tuo computer non appena sarà raggiungibile.",
  "offline.keptTitle": "Questo documento si trova su questo dispositivo e si apre senza connessione.",
- "offline.keepTitle": "Salva questo documento su questo dispositivo in modo da poterlo leggere senza connessione."
+ "offline.keepTitle": "Salva questo documento su questo dispositivo in modo da poterlo leggere senza connessione.",
+ "network.title": "Leggi questo articolo su un tablet",
+ "network.intro": "Apri una di queste su un tablet collegato alla stessa rete. La traduzione continua a essere eseguita su questo computer, quindi lascialo acceso.",
+ "network.copy": "Copia",
+ "network.copied": "Copiato",
+ "network.httpsNote": "Con un indirizzo non crittografato come questo, i browser non consentiranno l'installazione dell'app sulla schermata iniziale né il funzionamento offline: per queste operazioni è necessario l'HTTPS.",
+ "network.securityNote": "Chiunque si trovi sulla stessa rete può accedervi; non è richiesta alcuna password.",
+ "network.tailscaleTitle": "Su Tailscale — funziona ovunque",
+ "network.tailscaleSecure": "Questo indirizzo funziona da qualsiasi rete, non solo da questa, e può essere aggiunto alla schermata iniziale di un tablet. Solo i tuoi dispositivi possono accedervi.",
+ "network.tailscalePlain": "Questo indirizzo funziona da qualsiasi rete, non solo da questa, e continua a funzionare anche quando il router modifica gli indirizzi riportati di seguito. Solo i tuoi dispositivi possono raggiungerlo.",
+ "network.introAlso": "Sulla stessa rete di questo computer, funzionano anche questi:",
+ "network.off": "Al momento solo questo computer può aprire l'app. Per leggere su un tablet nella stessa rete Wi-Fi, consentilo qui. Non c'è una password, quindi fallo solo su una rete di cui ti fidi.",
+ "network.allow": "Consenti i tablet",
+ "network.stop": "Non consentire più",
+ "network.onNote": "Se Windows Firewall lo chiede, consenti l'accesso. Si disattiva alla chiusura dell'app.",
+ "network.failed": "Impossibile attivare. Verifica che questo computer sia connesso a una rete."
 }

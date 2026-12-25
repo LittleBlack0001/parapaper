@@ -171,5 +171,20 @@
  "offline.held": "Marks not synced",
  "offline.heldTitle": "Your marks are saved on this device and will be sent to your computer when it can be reached.",
  "offline.keptTitle": "This paper is on this device and opens without a connection.",
- "offline.keepTitle": "Save this paper on this device so it can be read with no connection."
+ "offline.keepTitle": "Save this paper on this device so it can be read with no connection.",
+ "network.title": "Read this on a tablet",
+ "network.intro": "Open one of these on a tablet on the same network. The translation still runs on this computer, so leave it switched on.",
+ "network.copy": "Copy",
+ "network.copied": "Copied",
+ "network.httpsNote": "Over a plain address like this, browsers will not let the app install to the home screen or work offline — that needs HTTPS.",
+ "network.securityNote": "Anyone on the same network can reach it; there is no password.",
+ "network.tailscaleTitle": "Over Tailscale — works anywhere",
+ "network.tailscaleSecure": "This address works from any network, not just this one, and it can be installed to a tablet's home screen. Only your own devices can reach it.",
+ "network.tailscalePlain": "This address works from any network, not just this one, and it keeps working when your router changes the addresses below. Only your own devices can reach it.",
+ "network.introAlso": "On the same network as this computer, these also work:",
+ "network.off": "Only this computer can open the app right now. To read on a tablet on the same Wi-Fi, allow it here. There is no password, so do this only on a network you trust.",
+ "network.allow": "Allow tablets",
+ "network.stop": "Stop allowing",
+ "network.onNote": "If Windows Firewall asks, allow access. This turns off again when the app closes.",
+ "network.failed": "Could not turn this on. Check that this computer is connected to a network."
 }

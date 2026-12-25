@@ -6,6 +6,7 @@ import SplitPane from "./SplitPane"
 import Toolbar, { loadPalette } from './Toolbar'
 import ThemeMenu from './ThemeMenu'
 import { useI18n } from '../i18n'
+import { useCoarsePointer, useNarrowViewport } from '../hooks/useCoarsePointer'
 import {
   fileUrl,
   getAnnotations,
@@ -92,6 +93,8 @@ export default function Reader({
   const isKept = kept.has(jobId)
   /** Where the marks stand: on the computer, or held here until it returns. */
   const [sync, setSync] = useState<SaveResult>('saved')
+  const coarsePointer = useCoarsePointer()
+  const narrow = useNarrowViewport()
   // Held locally so a rename shows instantly without waiting on a refetch.
   const [name, setName] = useState(title)
   const [renaming, setRenaming] = useState(false)
@@ -472,6 +475,9 @@ export default function Reader({
       )}
 
       <SplitPane
+        stacked={narrow}
+        leftLabel={t('reader.paneOriginal')}
+        rightLabel={translated ? t('reader.paneTranslation') : t('reader.paneUntranslated')}
         left={
           <>
           <PaneTitle>
@@ -568,11 +574,17 @@ export default function Reader({
       {gloss && tool === 'select' && (
         <div
           className="pointer-events-none fixed z-50 max-w-xs rounded-lg bg-[#0f172a] px-3 py-2 text-sm text-white shadow-lg ring-1 ring-white/10"
-          // Beside the pointer, clamped so it cannot run off the right edge.
-          style={{
-            left: Math.min(gloss.x + 12, window.innerWidth - 240),
-            top: gloss.y + 16,
-          }}
+          // On a touch screen the tap point is under the user's finger, so the
+          // tooltip sits above it; a mouse pointer is small enough to sit
+          // beside. Clamped so it cannot run off the right edge either.
+          style={
+            coarsePointer
+              ? {
+                  left: Math.min(gloss.x, window.innerWidth - 240),
+                  top: Math.max(8, gloss.y - 58),
+                }
+              : { left: Math.min(gloss.x + 12, window.innerWidth - 240), top: gloss.y + 16 }
+          }
         >
           <span className="text-slate-400">{gloss.word}</span>
           <span className="mx-1.5 text-slate-600">→</span>
@@ -662,7 +674,7 @@ function OfflineStatus({
         // Tappable: retries the sync on the spot.
         <button
           onClick={onRetry}
-          className={`${chip} bg-sky-100 text-sky-800 hover:bg-sky-200`}
+          className={`${chip} bg-sky-100 text-sky-800 hover:bg-sky-200 coarse:min-h-[36px] coarse:px-3`}
           title={t('offline.heldTitle')}
         >
           {t('offline.held')} ↻
@@ -678,7 +690,7 @@ function OfflineStatus({
             onClick={onKeep}
             disabled={downloading}
             title={t('offline.keepTitle')}
-            className="shrink-0 rounded-lg border border-slate-300 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            className="shrink-0 rounded-lg border border-slate-300 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60 coarse:min-h-[44px] coarse:px-3"
           >
             {downloading ? t('offline.downloading') : `↓ ${t('offline.keep')}`}
           </button>
