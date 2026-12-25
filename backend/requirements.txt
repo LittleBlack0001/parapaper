@@ -1,6 +1,10 @@
-# Parapaper — backend dependencies
+# Parapaper - backend dependencies
 #
-# Python 3.8–3.12. pdf2zh 1.9.x does not support 3.13+.
+# Keep this file plain ASCII. The pip that ships with older Pythons decodes it
+# with the Windows code page, so one em dash in a comment makes the install
+# crash on a Chinese, Japanese or Korean Windows.
+#
+# Python 3.10-3.12. pdf2zh 1.9.x does not support 3.13+.
 
 fastapi==0.121.2
 uvicorn[standard]==0.51.0
@@ -21,8 +25,18 @@ pytest>=7.0
 
 # --- Pins that exist for a reason -------------------------------------------
 # pdf2zh imports `TextTranslateRequest` from the Tencent tmt SDK at module
-# import time — unconditionally, even though we only use DeepL. tmt 3.1.129
+# import time - unconditionally, even though we only use DeepL. tmt 3.1.129
 # removed that class, so any fresh `pip install pdf2zh` resolves to a version
 # that makes `import pdf2zh` raise ImportError. 3.1.121 is the last release
 # that still has it. Remove this pin only if pdf2zh drops the import.
 tencentcloud-sdk-python-tmt==3.1.121
+
+# deepl 2.0 removed the Translator class. pdf2zh and this app both use it, and
+# pdf2zh asks for any version, so a fresh install got 2.x and could not even
+# check a key. 1.33.0 is the last release that has it.
+deepl==1.33.0
+
+# jiter is a compiled dependency of the anthropic and openai SDKs. Windows
+# Application Control refused to load the 0.19.0 binary ("DLL load failed"),
+# which stops the whole backend from starting. 0.18.0 loads on the same machine.
+jiter==0.18.0

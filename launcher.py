@@ -13,6 +13,7 @@ from __future__ import annotations
 import http.client
 import os
 import socket
+import ssl
 import subprocess
 import sys
 import threading
@@ -155,9 +156,11 @@ def find_port() -> int:
         return s.getsockname()[1]
 
 
-def run(cmd: list[str], cwd: Path | None = None) -> bool:
+def run(
+    cmd: list[str], cwd: Path | None = None, env: dict[str, str] | None = None
+) -> bool:
     try:
-        return subprocess.run(cmd, cwd=cwd, check=False).returncode == 0
+        return subprocess.run(cmd, cwd=cwd, env=env, check=False).returncode == 0
     except OSError:
         return False
 
@@ -238,6 +241,38 @@ def existing_python() -> str | None:
     return None
 
 
+def pip_ca_bundle(py: Path) -> str | None:
+    """pip's own root certificates plus the ones Windows already trusts.
+
+    Antivirus that inspects HTTPS (Kaspersky, for one) re-signs downloads with
+    a root it installed in Windows. Browsers accept that; pip before 24.2 only
+    looks at its built-in list, so every download fails with
+    CERTIFICATE_VERIFY_FAILED. Verification stays on: this only makes pip trust
+    what the machine's owner already does.
+
+    Both lists, because Windows fetches public roots on demand and its store
+    can lack one that pip needs. None means "leave pip as it is".
+    """
+    if sys.platform != "win32":
+        return None
+    try:
+        builtin = subprocess.run(
+            [str(py), "-c", "import pip._vendor.certifi as c; print(c.contents())"],
+            capture_output=True, text=True, encoding="utf-8", timeout=30, check=True,
+            env={**os.environ, "PYTHONUTF8": "1"},
+        ).stdout
+        # The default context keeps only roots Windows trusts for web servers.
+        system = ssl.create_default_context().get_ca_certs(binary_form=True)
+        path = py.parent.parent / "ca-bundle.pem"
+        path.write_text(
+            builtin + "\n" + "".join(ssl.DER_cert_to_PEM_cert(c) for c in system),
+            encoding="utf-8",
+        )
+        return str(path)
+    except (OSError, ssl.SSLError, subprocess.SubprocessError, UnicodeError):
+        return None
+
+
 def ensure_backend(root: Path) -> bool:
     venv_dir = root / "backend" / ".venv"
     py = venv_python(root)
@@ -286,8 +321,14 @@ def ensure_backend(root: Path) -> bool:
     if uv:
         say()
         say("  uv could not install the dependencies; falling back to pip...")
-    # pip is slower but always present inside the venv we just made.
-    return run([str(py), "-m", "pip", "install", "-r", req])
+    # pip is slower but always present inside the venv we just made. UTF-8 mode
+    # because older pips otherwise read requirements.txt in the Windows code
+    # page, and crash on the first character it cannot represent.
+    env = {**os.environ, "PYTHONUTF8": "1"}
+    bundle = pip_ca_bundle(py)
+    if bundle:
+        env.setdefault("PIP_CERT", bundle)
+    return run([str(py), "-m", "pip", "install", "-r", req], env=env)
 
 
 def ensure_frontend(root: Path) -> bool:

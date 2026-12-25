@@ -522,6 +522,10 @@ broken output (German came back with the number twice).
 | First run hangs at "Analysing layout" | It's fetching the DocLayout-YOLO model; let it finish |
 | Frontend shows "Could not reach the backend" | uvicorn isn't running on port 8000 |
 | `pip install` fails on Python 3.13+, or on 3.9 and older | Use Python 3.10, 3.11 or 3.12 |
+| `module 'deepl' has no attribute 'Translator'` when saving the key | v0.1.0 installed deepl 2.x, which removed it. Use v0.1.1 or newer. |
+| `UnicodeDecodeError: 'cp950' codec…` (or `cp932`, `cp936`, `cp949`) during `pip install` | v0.1.0 on a Chinese, Japanese or Korean Windows. Use v0.1.1 or newer. |
+| `CERTIFICATE_VERIFY_FAILED` while installing | Antivirus that inspects HTTPS (Kaspersky, for example) re-signs downloads, and older pips do not trust it. `paper.exe` handles this by also trusting the certificates Windows trusts. Do not work around it with `--trusted-host`, which turns verification off. |
+| `ImportError: DLL load failed while importing jiter` | Windows Application Control blocked that file. Run `start.bat` or `paper.exe` from v0.1.1 or newer, which pins a version that loaded where 0.19.0 was blocked. |
 | `ImportError: cannot import name 'TextTranslateRequest'` | You installed `pdf2zh` without the pins. pdf2zh imports this from the Tencent SDK at import time; version 3.1.129 removed it. Install via `pip install -r requirements.txt`, which pins `tencentcloud-sdk-python-tmt==3.1.121`. |
 | Reader's left pane is a blank white page | pdf.js could not load its font data. Re-run `npm install` (or `node scripts/copy-pdfjs-assets.mjs`) to populate `frontend/public/pdfjs/`. Without `standard_fonts/`, PDFs that don't embed the base-14 fonts render with no text at all. |
 | Output PDF is Simplified, not Traditional | `TARGET` must map to `zh-Hant` — see Notes above |

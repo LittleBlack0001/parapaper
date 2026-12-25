@@ -1,0 +1,4 @@
+# Normalise line endings: store LF, checkout CRLF on Windows.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh  text eol=lf

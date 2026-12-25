@@ -73,7 +73,7 @@ async def lifespan(app: FastAPI):
     store.shutdown()
 
 
-app = FastAPI(title="Parapaper", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Parapaper", version="0.1.1", lifespan=lifespan)
 
 # The reader payload is highly repetitive JSON — paragraph text plus per-word
 # boxes — and ran to 282KB uncompressed on a 16-page paper. Text like that
