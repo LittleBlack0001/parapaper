@@ -8,6 +8,8 @@ import ThemeMenu from './ThemeMenu'
 import { useI18n } from '../i18n'
 import { useCoarsePointer, useNarrowViewport } from '../hooks/useCoarsePointer'
 import {
+  ApiError,
+  errorMessageKey,
   fileUrl,
   getAnnotations,
   getBlocks,
@@ -69,9 +71,14 @@ const ZOOM_STEPS = [0.75, 1, 1.25, 1.5, 2, 3]
 const FONT_STEPS = [14, 16, 18, 20, 24, 30]
 const HISTORY_DEPTH = 50
 
+/** How long the pointer rests on a word before it is looked up. */
+const HOVER_PAUSE_MS = 200
+
 interface Gloss {
   word: string
+  /** Null while it is being looked up, and when that failed (see `error`). */
   text: string | null
+  error?: string
   x: number
   y: number
   /** Paragraph the hovered word belongs to, so the right pane can follow. */
@@ -279,32 +286,80 @@ export default function Reader({
   }, [])
 
   // --- word gloss ------------------------------------------------------------
-  const glossReq = useRef(0)
+  /** The word on show while its answer is still outstanding. */
+  const lookup = useRef<{ word: ReaderWord; start: () => void; cancel: () => void } | null>(null)
+  useEffect(() => () => lookup.current?.cancel(), [])
+
   const onHoverWord = useCallback(
-    (word: ReaderWord | null, block: ReaderBlock | null, x: number, y: number) => {
-      const req = ++glossReq.current
+    (
+      word: ReaderWord | null,
+      block: ReaderBlock | null,
+      x: number,
+      y: number,
+      clicked = false,
+    ) => {
+      // Clicking the word being waited for only skips the pause.
+      if (word && lookup.current?.word === word) {
+        if (clicked) lookup.current.start()
+        return
+      }
+      lookup.current?.cancel()
+      lookup.current = null
       // Nothing to gloss when the panes are the same language.
       if (!word || !block || !translated) {
         setGloss(null)
         return
       }
       const base = { word: word.t, x, y, blockId: block.id }
+      const known = recallGloss(jobId, block.id, word.t)
+      if (known) {
+        setGloss({ ...base, text: known })
+        return
+      }
       setGloss({ ...base, text: null })
-      // The paragraph is sent as DeepL context so the gloss fits the sentence;
-      // context characters are not billed, and repeats are cached server-side.
-      translateWord(jobId, word.t, block.source).then(
-        (text) => {
-          // Remembered so the same word still glosses with no connection.
-          rememberGloss(jobId, block.id, word.t, text)
-          if (req === glossReq.current) setGloss({ ...base, text })
+
+      // Only a word the pointer rests on is looked up. Asking for each one it
+      // crosses bought dozens of translations nobody read, and the browser
+      // sends six at a time, so the word that mattered waited behind them all.
+      const abort = new AbortController()
+      let started = false
+      const start = () => {
+        if (started) return
+        started = true
+        clearTimeout(timer)
+        // The paragraph is sent as DeepL context so the gloss fits the
+        // sentence; context characters are not billed, and repeats are cached
+        // server-side.
+        translateWord(jobId, word.t, block.source, abort.signal).then(
+          (text) => {
+            // Remembered so the same word still glosses with no connection.
+            rememberGloss(jobId, block.id, word.t, text)
+            if (abort.signal.aborted) return
+            lookup.current = null
+            setGloss({ ...base, text })
+          },
+          (e) => {
+            if (abort.signal.aborted) return
+            lookup.current = null
+            // Say why: a bare dash looked like the feature was gone.
+            const reason = errorMessageKey(e instanceof ApiError ? e.code : null)
+            setGloss({
+              ...base,
+              text: null,
+              error: t(offline ? 'offline.glossUnavailable' : (reason ?? 'reader.glossFailed')),
+            })
+          },
+        )
+      }
+      const timer = setTimeout(start, clicked ? 0 : HOVER_PAUSE_MS)
+      lookup.current = {
+        word,
+        start,
+        cancel: () => {
+          clearTimeout(timer)
+          abort.abort()
         },
-        () => {
-          if (req !== glossReq.current) return
-          // A lookup needs DeepL, so offline only words seen before can show.
-          const known = recallGloss(jobId, block.id, word.t)
-          setGloss({ ...base, text: known ?? (offline ? t('offline.glossUnavailable') : '—') })
-        },
-      )
+      }
     },
     [jobId, translated, offline, t],
   )
@@ -588,7 +643,11 @@ export default function Reader({
         >
           <span className="text-slate-400">{gloss.word}</span>
           <span className="mx-1.5 text-slate-600">→</span>
-          {gloss.text ?? <span className="text-slate-400">…</span>}
+          {gloss.error ? (
+            <span className="text-amber-300">{gloss.error}</span>
+          ) : (
+            (gloss.text ?? <span className="text-slate-400">…</span>)
+          )}
         </div>
       )}
     </div>

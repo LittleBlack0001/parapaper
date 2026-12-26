@@ -186,5 +186,7 @@
  "network.allow": "Tabletlere izin ver",
  "network.stop": "İzni kaldır",
  "network.onNote": "Windows Güvenlik Duvarı sorarsa erişime izin verin. Uygulama kapanınca bu ayar kapanır.",
- "network.failed": "Açılamadı. Bu bilgisayarın bir ağa bağlı olduğunu kontrol edin."
+ "network.failed": "Açılamadı. Bu bilgisayarın bir ağa bağlı olduğunu kontrol edin.",
+ "error.deeplQuota": "Bu fatura dönemi için DeepL kotanız doldu.",
+ "reader.glossFailed": "Bu sözcüğe bakılamadı. Yeniden denemek için tıklayın."
 }

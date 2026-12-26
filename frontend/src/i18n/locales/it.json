@@ -186,5 +186,7 @@
  "network.allow": "Consenti i tablet",
  "network.stop": "Non consentire più",
  "network.onNote": "Se Windows Firewall lo chiede, consenti l'accesso. Si disattiva alla chiusura dell'app.",
- "network.failed": "Impossibile attivare. Verifica che questo computer sia connesso a una rete."
+ "network.failed": "Impossibile attivare. Verifica che questo computer sia connesso a una rete.",
+ "error.deeplQuota": "La quota DeepL per questo periodo di fatturazione è esaurita.",
+ "reader.glossFailed": "Impossibile cercare questa parola. Fai clic per riprovare."
 }

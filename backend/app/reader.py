@@ -32,7 +32,7 @@ import fitz
 from . import languages
 from .claude_translator import extract_terminology_and_summary, translate_blocks_claude
 from .config import STORAGE_DIR, settings
-from .jobs import CancelledJob, PartialTranslation
+from .jobs import CancelledJob, CodedError, PartialTranslation
 from .translate import deepl_lang
 
 log = logging.getLogger(__name__)
@@ -66,6 +66,15 @@ def _clean(text: str) -> str:
     return " ".join(text.split())
 
 
+def _as_shown(page, box: tuple[float, float, float, float]) -> list[float]:
+    """A box in the page as displayed, which is what pdf.js draws.
+
+    Text positions ignore the page's rotation, so on a landscape page stored
+    sideways they would mark the wrong place.
+    """
+    return [round(v, 2) for v in fitz.Rect(box) * page.rotation_matrix]
+
+
 def _words_in(page, bbox: tuple[float, float, float, float]) -> list[dict]:
     """Per-word boxes inside a block, for hover-to-gloss on the left pane.
 
@@ -87,7 +96,7 @@ def _words_in(page, bbox: tuple[float, float, float, float]) -> list[dict]:
         out.append(
             {
                 "t": clean,
-                "b": [round(wx0, 2), round(wy0, 2), round(wx1, 2), round(wy1, 2)],
+                "b": _as_shown(page, (wx0, wy0, wx1, wy1)),
             }
         )
     return out
@@ -119,7 +128,7 @@ def extract_blocks(pdf_path: Path) -> list[dict]:
                     {
                         "id": f"p{page_index}b{len(blocks)}",
                         "page": page_index,
-                        "bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
+                        "bbox": _as_shown(page, (x0, y0, x1, y1)),
                         "source": cleaned,
                         "target": "",
                         "words": _words_in(page, (x0, y0, x1, y1)),
@@ -465,7 +474,7 @@ def lookup_word(word: str, context: str, source: str, target: str) -> str:
     DeepL does not bill for context characters — only the word itself.
     """
     if not settings.deepl_configured:
-        raise RuntimeError("No DeepL API key configured.")
+        raise CodedError("deepl_key_missing", "No DeepL API key configured.")
 
     # Context is part of the key: the same word in a different paragraph can
     # legitimately gloss differently, which is the whole point.

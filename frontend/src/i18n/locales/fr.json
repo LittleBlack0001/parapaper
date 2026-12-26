@@ -186,5 +186,7 @@
  "network.allow": "Autoriser les tablettes",
  "network.stop": "Ne plus autoriser",
  "network.onNote": "Si le pare-feu Windows le demande, autorisez l'accès. L'option se désactive à la fermeture de l'application.",
- "network.failed": "Activation impossible. Vérifiez que cet ordinateur est connecté à un réseau."
+ "network.failed": "Activation impossible. Vérifiez que cet ordinateur est connecté à un réseau.",
+ "error.deeplQuota": "Votre quota DeepL pour cette période de facturation est épuisé.",
+ "reader.glossFailed": "Impossible de traduire ce mot. Cliquez dessus pour réessayer."
 }

@@ -186,5 +186,7 @@
  "network.allow": "Izinkan tablet",
  "network.stop": "Berhenti mengizinkan",
  "network.onNote": "Jika Windows Firewall bertanya, izinkan akses. Ini mati lagi saat aplikasi ditutup.",
- "network.failed": "Tidak dapat diaktifkan. Pastikan komputer ini terhubung ke jaringan."
+ "network.failed": "Tidak dapat diaktifkan. Pastikan komputer ini terhubung ke jaringan.",
+ "error.deeplQuota": "Kuota DeepL Anda untuk periode penagihan ini sudah habis.",
+ "reader.glossFailed": "Kata ini tidak dapat dicari. Klik untuk mencoba lagi."
 }

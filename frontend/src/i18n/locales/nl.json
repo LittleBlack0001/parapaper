@@ -186,5 +186,7 @@
  "network.allow": "Tablets toestaan",
  "network.stop": "Niet meer toestaan",
  "network.onNote": "Sta toegang toe als Windows Firewall erom vraagt. Dit gaat uit zodra de app wordt gesloten.",
- "network.failed": "Inschakelen is mislukt. Controleer of deze computer met een netwerk is verbonden."
+ "network.failed": "Inschakelen is mislukt. Controleer of deze computer met een netwerk is verbonden.",
+ "error.deeplQuota": "Uw DeepL-tegoed voor deze factureringsperiode is op.",
+ "reader.glossFailed": "Dit woord kon niet worden opgezocht. Klik erop om het opnieuw te proberen."
 }

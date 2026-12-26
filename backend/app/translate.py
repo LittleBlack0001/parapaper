@@ -84,7 +84,7 @@ def _friendly_error(exc: Exception) -> RuntimeError:
             "free keys end in ':fx'.",
         )
     if "quota" in low or "456" in low:
-        return RuntimeError("DeepL quota exceeded for this billing period.")
+        return CodedError("deepl_quota", "DeepL quota exceeded for this billing period.")
     if "too many requests" in low or "429" in low:
         return RuntimeError("DeepL is rate-limiting the requests. Wait a moment and retry.")
     if "connection" in low or "timed out" in low or "timeout" in low:

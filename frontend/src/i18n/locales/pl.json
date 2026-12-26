@@ -186,5 +186,7 @@
  "network.allow": "Zezwól na tablety",
  "network.stop": "Przestań zezwalać",
  "network.onNote": "Jeśli zapyta Zapora systemu Windows, zezwól na dostęp. Opcja wyłącza się po zamknięciu aplikacji.",
- "network.failed": "Nie udało się włączyć. Sprawdź, czy ten komputer jest połączony z siecią."
+ "network.failed": "Nie udało się włączyć. Sprawdź, czy ten komputer jest połączony z siecią.",
+ "error.deeplQuota": "Limit DeepL na ten okres rozliczeniowy został wykorzystany.",
+ "reader.glossFailed": "Nie udało się sprawdzić tego słowa. Kliknij je, aby spróbować ponownie."
 }

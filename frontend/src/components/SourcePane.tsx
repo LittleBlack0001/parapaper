@@ -26,7 +26,13 @@ interface Props {
   /** Multiplier applied on top of fit-to-width. */
   zoom: number
   registerRef: (id: string, el: HTMLElement | null) => void
-  onHoverWord: (word: ReaderWord | null, block: ReaderBlock | null, x: number, y: number) => void
+  onHoverWord: (
+    word: ReaderWord | null,
+    block: ReaderBlock | null,
+    x: number,
+    y: number,
+    clicked?: boolean,
+  ) => void
   strokes: Stroke[]
   onCommitStroke: (s: Stroke) => void
   onEraseStrokes: (ids: string[]) => void
@@ -121,6 +127,25 @@ export default function SourcePane({
   )
 }
 
+/** How far from a word, in PDF points, still counts as pointing at it. */
+const WORD_REACH = 3
+
+/** The word at a point, or the nearest one when the point is in a gap. */
+function nearestWord(words: ReaderWord[], x: number, y: number): ReaderWord | null {
+  let best: ReaderWord | null = null
+  let bestDistance = WORD_REACH
+  for (const w of words) {
+    const [x0, y0, x1, y1] = w.b
+    const d = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1))
+    if (d === 0) return w
+    if (d < bestDistance) {
+      best = w
+      bestDistance = d
+    }
+  }
+  return best
+}
+
 function PageCanvas({
   doc,
   page,
@@ -144,7 +169,13 @@ function PageCanvas({
   activeId: string | null
   onPick: (id: string) => void
   registerRef: (id: string, el: HTMLElement | null) => void
-  onHoverWord: (word: ReaderWord | null, block: ReaderBlock | null, x: number, y: number) => void
+  onHoverWord: (
+    word: ReaderWord | null,
+    block: ReaderBlock | null,
+    x: number,
+    y: number,
+    clicked?: boolean,
+  ) => void
   strokes: Stroke[]
   onCommitStroke: (s: Stroke) => void
   onEraseStrokes: (ids: string[]) => void
@@ -236,10 +267,8 @@ function PageCanvas({
     for (const b of page.blocks) {
       const [bx0, by0, bx1, by1] = b.bbox
       if (x < bx0 || x > bx1 || y < by0 || y > by1) continue
-      for (const w of b.words ?? []) {
-        const [wx0, wy0, wx1, wy1] = w.b
-        if (x >= wx0 && x <= wx1 && y >= wy0 && y <= wy1) return { word: w, block: b }
-      }
+      const word = nearestWord(b.words ?? [], x, y)
+      if (word) return { word, block: b }
     }
     return null
   }
@@ -275,7 +304,7 @@ function PageCanvas({
     const hit = wordAt(e.clientX, e.clientY, e.currentTarget as HTMLElement)
     if (hit) {
       setHoverWord(hit.word)
-      onHoverWord(hit.word, hit.block, e.clientX, e.clientY)
+      onHoverWord(hit.word, hit.block, e.clientX, e.clientY, true)
       onPick(hit.block.id)
       return
     }

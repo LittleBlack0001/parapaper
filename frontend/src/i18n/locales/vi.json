@@ -186,5 +186,7 @@
  "network.allow": "Cho phép máy tính bảng",
  "network.stop": "Ngừng cho phép",
  "network.onNote": "Nếu Tường lửa Windows hỏi, hãy cho phép truy cập. Tùy chọn này tự tắt khi đóng ứng dụng.",
- "network.failed": "Không bật được. Hãy kiểm tra xem máy tính này đã kết nối mạng chưa."
+ "network.failed": "Không bật được. Hãy kiểm tra xem máy tính này đã kết nối mạng chưa.",
+ "error.deeplQuota": "Bạn đã dùng hết hạn mức DeepL của kỳ thanh toán này.",
+ "reader.glossFailed": "Không tra được từ này. Hãy nhấp vào từ để thử lại."
 }

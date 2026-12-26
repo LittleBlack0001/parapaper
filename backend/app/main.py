@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from . import languages
 from . import network
 from .config import IN_CONTAINER, STATIC_DIR, STORAGE_DIR, save_deepl_key, settings
-from .jobs import CancelledJob, Job, JobStore
+from .jobs import CancelledJob, CodedError, Job, JobStore
 from .reader import (
     build_reader_data,
     burn_annotations,
@@ -34,6 +34,7 @@ from .reader import (
     lookup_word,
     render_thumbnail,
 )
+from .translate import _friendly_error as friendly_error
 from .translate import translate_pdf
 
 logging.basicConfig(
@@ -76,7 +77,7 @@ async def lifespan(app: FastAPI):
     store.shutdown()
 
 
-app = FastAPI(title="Parapaper", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="Parapaper", version="0.2.1", lifespan=lifespan)
 
 # The reader payload is highly repetitive JSON — paragraph text plus per-word
 # boxes — and ran to 282KB uncompressed on a 16-page paper. Text like that
@@ -619,7 +620,11 @@ def translate_word(job_id: str, data: dict = Body(...)) -> dict:
     try:
         gloss = lookup_word(word, data.get("context") or "", src.source, tgt.target)
     except Exception as exc:  # noqa: BLE001 - surfaced to the client
-        raise HTTPException(502, str(exc)) from exc
+        log.warning("Word lookup failed: %s", exc)
+        err = exc if isinstance(exc, CodedError) else friendly_error(exc)
+        return JSONResponse(
+            {"detail": str(err), "code": getattr(err, "code", None)}, status_code=502
+        )
     return {"word": word, "target": gloss}
 
 

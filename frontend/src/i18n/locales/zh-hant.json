@@ -186,5 +186,7 @@
  "network.allow": "允許平板連線",
  "network.stop": "停止開放",
  "network.onNote": "如果 Windows 防火牆詢問，請允許存取。關閉程式後會自動停止開放。",
- "network.failed": "無法開放。請確認這台電腦已連上網路。"
+ "network.failed": "無法開放。請確認這台電腦已連上網路。",
+ "error.deeplQuota": "這個計費週期的 DeepL 翻譯額度已用完。",
+ "reader.glossFailed": "查不到這個字的翻譯，請點一下再試一次。"
 }

@@ -186,5 +186,7 @@
  "network.allow": "允许平板连接",
  "network.stop": "停止开放",
  "network.onNote": "如果 Windows 防火墙询问，请允许访问。关闭程序后会自动停止开放。",
- "network.failed": "无法开放。请确认这台电脑已连接网络。"
+ "network.failed": "无法开放。请确认这台电脑已连接网络。",
+ "error.deeplQuota": "本计费周期的 DeepL 翻译额度已用完。",
+ "reader.glossFailed": "查不到这个词的翻译，请点一下重试。"
 }

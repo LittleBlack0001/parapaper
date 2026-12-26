@@ -78,6 +78,7 @@ export class ApiError extends Error {
 const ERROR_MESSAGES: Record<string, MessageKey> = {
   deepl_key_missing: 'error.deeplKeyMissing',
   deepl_key_rejected: 'error.deeplKeyRejected',
+  deepl_quota: 'error.deeplQuota',
   anthropic_key_missing: 'error.anthropicKeyMissing',
   anthropic_key_rejected: 'error.anthropicKeyRejected',
 }
@@ -380,11 +381,13 @@ export async function translateWord(
   jobId: string,
   word: string,
   context: string,
+  signal?: AbortSignal,
 ): Promise<string> {
   const res = await fetch(`/api/jobs/${jobId}/word`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ word, context }),
+    signal,
   })
   if (!res.ok) return readError(res)
   return (await res.json()).target

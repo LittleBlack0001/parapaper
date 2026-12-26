@@ -186,5 +186,7 @@
  "network.allow": "Permitir tabletas",
  "network.stop": "Dejar de permitir",
  "network.onNote": "Si el Firewall de Windows pregunta, permite el acceso. Se desactiva al cerrar la aplicación.",
- "network.failed": "No se pudo activar. Comprueba que este ordenador esté conectado a una red."
+ "network.failed": "No se pudo activar. Comprueba que este ordenador esté conectado a una red.",
+ "error.deeplQuota": "Se ha agotado tu cuota de DeepL para este período de facturación.",
+ "reader.glossFailed": "No se pudo consultar esta palabra. Haz clic en ella para reintentarlo."
 }

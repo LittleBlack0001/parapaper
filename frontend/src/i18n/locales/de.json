@@ -186,5 +186,7 @@
  "network.allow": "Tablets erlauben",
  "network.stop": "Nicht mehr erlauben",
  "network.onNote": "Falls die Windows-Firewall fragt, erlauben Sie den Zugriff. Beim Schließen der App wird dies wieder ausgeschaltet.",
- "network.failed": "Konnte nicht eingeschaltet werden. Prüfen Sie, ob dieser Computer mit einem Netzwerk verbunden ist."
+ "network.failed": "Konnte nicht eingeschaltet werden. Prüfen Sie, ob dieser Computer mit einem Netzwerk verbunden ist.",
+ "error.deeplQuota": "Ihr DeepL-Kontingent für diesen Abrechnungszeitraum ist aufgebraucht.",
+ "reader.glossFailed": "Dieses Wort konnte nicht nachgeschlagen werden. Klicken Sie es an, um es erneut zu versuchen."
 }

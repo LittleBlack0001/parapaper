@@ -186,5 +186,7 @@
  "network.allow": "Allow tablets",
  "network.stop": "Stop allowing",
  "network.onNote": "If Windows Firewall asks, allow access. This turns off again when the app closes.",
- "network.failed": "Could not turn this on. Check that this computer is connected to a network."
+ "network.failed": "Could not turn this on. Check that this computer is connected to a network.",
+ "error.deeplQuota": "Your DeepL quota for this billing period is used up.",
+ "reader.glossFailed": "Couldn't look this word up. Click it to try again."
 }

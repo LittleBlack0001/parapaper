@@ -186,5 +186,7 @@
  "network.allow": "Permitir tablets",
  "network.stop": "Parar de permitir",
  "network.onNote": "Se o Firewall do Windows perguntar, permita o acesso. Isso é desativado ao fechar o aplicativo.",
- "network.failed": "Não foi possível ativar. Verifique se este computador está conectado a uma rede."
+ "network.failed": "Não foi possível ativar. Verifique se este computador está conectado a uma rede.",
+ "error.deeplQuota": "Sua cota do DeepL para este período de cobrança acabou.",
+ "reader.glossFailed": "Não foi possível consultar esta palavra. Clique nela para tentar de novo."
 }
